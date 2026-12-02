@@ -214,6 +214,11 @@ section.band.dark .frame .muted{color:var(--muted)}
 .shot{margin:0;border:1px solid var(--rule);background:#fff;padding:6px}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);object-fit:cover;background:#E9E1DC}
 .shot figcaption{font-size:13.5px;color:var(--muted);padding:8px 4px 2px}
+.heraldry{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:flex-end;margin:34px 0 0}
+.heraldry figure{margin:0;text-align:center}
+.heraldry img{display:block;height:190px;width:auto;margin:0 auto}
+.heraldry .flag img{height:112px;border:1px solid var(--rule)}
+.heraldry figcaption{font-size:13.5px;color:var(--muted);padding-top:10px}
 .shot a{display:block}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 section.band.dark .shot{background:transparent;border-color:rgba(198,161,74,.5)}
@@ -393,7 +398,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow">Who we are</p>
         <h2>A small chapter of an old fraternity.</h2>
         <p>Psi Upsilon was founded at Union College on November 24, 1833. Phi Delta joined the roll on April 28, 1996 at what was then Mary Washington College, and has been part of life in Fredericksburg ever since.</p>
-        <p>The Phi Delta Alumni Association keeps brothers connected after graduation and stands behind the undergraduate chapter: it covers the chapter's insurance, funds 2 scholarships a year and brings alumni back for homecoming.</p>
+        <p>The Phi Delta Alumni Association keeps brothers connected after graduation and stands behind the undergraduate chapter: it covers the chapter's insurance, funds scholarships for undergraduate brothers and brings alumni back for homecoming.</p>
         <p><a href="#about">More about the chapter and the fraternity</a></p>
       </div>
       <div>
@@ -480,7 +485,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow">Why now</p>
         <h2>One weekend, one goal.</h2>
         <p>The campaign runs through the 30th Anniversary Weekend in Fredericksburg, April 16-17, 2027. Every donor is recognized at the celebration, with a toast to our largest benefactors.</p>
-        <p>Last time we did this, for Phi Delta 25, 40 brothers gave $15,000. We would like to beat both numbers.</p>
+        <p>Last time we did this, for Phi Delta 25, 38 brothers gave $15,000. We would like to beat both numbers.</p>
       </div>
     </div>
   </section>
@@ -511,7 +516,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       </div>
       <div class="cols4">
         <div class="card"><h3>Chapter house fund</h3><p>A long-term fund toward a home for the chapter.</p></div>
-        <div class="card"><h3>Scholarships</h3><p>2 awards each spring, for the top GPA in the chapter and the Outstanding Junior.</p></div>
+        <div class="card"><h3>Scholarships</h3><p>Awards for undergraduate brothers, who apply to the Alumni Association.</p></div>
         <div class="card"><h3>Chapter support</h3><p>Insurance and new member fees, so the cost of brotherhood stays within reach.</p></div>
         <div class="card"><h3>Alumni events</h3><p>Homecoming, reunions and the gatherings that bring brothers back.</p></div>
       </div>
@@ -680,9 +685,9 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       <div class="prose">
         <p class="eyebrow">Phi Delta</p>
         <h2>At Mary Washington since 1996</h2>
-        <p>Phi Delta is the Psi Upsilon chapter at the University of Mary Washington in Fredericksburg, Virginia. It was chartered on April 28, 1996, when the school was still Mary Washington College.</p>
+        <p>Phi Delta is the Psi Upsilon chapter at the University of Mary Washington in Fredericksburg, Virginia. It was chartered on April 28, 1996, when the school was still Mary Washington College. Today the chapter counts 240 living alumni.</p>
         <p>Service has been part of the chapter from the start. Phi Delta has earned Psi Upsilon's Clasped Hands Award for excellence in philanthropy, and brothers have raised money for causes including the American Cancer Society's Relay For Life.</p>
-        <p>Brothers sign their names with chapter and class year, so you will see alumni listed here as, for example, Phi Delta '10. Each pledge class also carries a Greek letter of its own.</p>
+        <p>Brothers sign their names with chapter and class year, so you will see alumni listed here as, for example, Phi Delta '10. Each pledge class also takes the next letter of the Greek alphabet. The first was Alpha, and after Omega the chapter began again at Alpha Alpha.</p>
         <div class="slot"><div><b>Chapter history goes here</b><br>Founding brothers, the charter, houses, traditions and milestones, written by the alumni who were there.</div></div>
         <div class="slot"><div><b>Chapter photos</b><br>Composites, reunion and homecoming photos.</div></div>
       </div>
@@ -693,9 +698,9 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <li><span class="yr">1878</span><p>The fraternity adopts garnet and gold as its colors.</p></li>
           <li><span class="yr">1996</span><p>The Phi Delta Chapter is chartered at Mary Washington on April 28.</p></li>
           <li><span class="yr">2011</span><p>Phi Delta hosts the Psi Upsilon Convention.</p></li>
-          <li><span class="yr">2022</span><p>Phi Delta 25: 40 brothers give $15,000, and the 25th anniversary celebration becomes the largest alumni event in chapter history.</p></li>
+          <li><span class="yr">2022</span><p>Phi Delta 25: 38 brothers give $15,000, and the 25th anniversary celebration becomes the largest alumni event in chapter history.</p></li>
           <li><span class="yr">2026</span><p>James Platner, Phi Delta '10, receives the fraternity's Distinguished Alumni Service Award.</p></li>
-          <li><span class="yr">2026</span><p>Phi Delta turns 30 on April 28. The Alumni Association creates 2 annual scholarships for undergraduate brothers.</p></li>
+          <li><span class="yr">2026</span><p>Phi Delta turns 30 on April 28. In November the Alumni Association awards $500 in undergraduate scholarships.</p></li>
           <li><span class="yr">2027</span><p>30th Anniversary Weekend in Fredericksburg, April 16-17, with the anniversary party on Saturday night.</p></li>
         </ol>
       </div>
@@ -727,7 +732,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow">Psi Upsilon</p>
         <h2>One of the oldest fraternities in North America</h2>
         <p>Since 1833 the fraternity has initiated more than 45,000 members on 50 campuses in the United States and Canada.</p>
-        <p>Its emblems are the owl, for wisdom, and the clasped hands that appear on the badge, the shield and the flag.</p>
+        <p>Psi Upsilon was the first fraternity to hold a convention, in 1841, and the first to issue a magazine, in 1850.</p>
+        <p>Its emblems are the owl, for wisdom, and the clasped hands that appear on the badge, the shield and the flag. The motto on the scroll of the coat of arms means "Unto us has befallen a mighty friendship."</p>
         <p><a class="btn btn-line" href="https://psiu.org/" rel="noopener">Visit Psi Upsilon International</a></p>
       </div>
       <div>
@@ -739,6 +745,10 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <li>Responsible Social Conduct</li>
           <li>Service to Society</li>
         </ul>
+        <div class="heraldry">
+          <figure><img src="photos/psi-upsilon-coat-of-arms.png" width="304" height="327" loading="lazy" decoding="async" alt="The Psi Upsilon coat of arms: a black shield with clasped hands between 2 griffins, an owl above and the Greek motto on a scroll below"><figcaption>The coat of arms</figcaption></figure>
+          <figure class="flag"><img src="photos/psi-upsilon-flag.png" width="408" height="244" loading="lazy" decoding="async" alt="The Psi Upsilon flag: a garnet band with the letters Psi and Upsilon and clasped hands, between 2 gold bands"><figcaption>The flag, in garnet and gold</figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
@@ -933,7 +943,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <ul class="does">
           <li><b>Covers the chapter's insurance</b>Paid in full for 2026-27, so undergraduate dues go to chapter life.</li>
           <li><b>Helps new brothers join</b>Support with new member fees.</li>
-          <li><b>Awards 2 scholarships each spring</b>$250 each, for the top GPA in the chapter and the Outstanding Junior.</li>
+          <li><b>Awards scholarships</b>Undergraduate brothers apply, and the association awarded $500 in November 2026.</li>
           <li><b>Brings alumni back</b>Homecoming, Keg Bowl, the holiday party and anniversary reunions.</li>
           <li><b>Keeps everyone informed</b>A newsletter each spring and fall.</li>
         </ul>
