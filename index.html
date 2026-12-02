@@ -142,6 +142,39 @@ section.band.dark a{color:var(--gold-soft)}
 .level .amt{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums;min-width:5.5ch;text-align:right}
 .level .btn{padding:10px 18px;min-width:132px}
 
+/* Pledge form */
+section.band.dark .frame{color:var(--ink)}
+section.band.dark .frame a{color:var(--garnet)}
+section.band.dark .frame a.btn-garnet{color:#fff}
+section.band.dark .does,section.band.dark .does li{border-color:rgba(230,215,172,.25)}
+section.band.dark .muted{color:#CFC5C1}
+section.band.dark .frame .muted{color:var(--muted)}
+.pledge{display:grid;gap:20px;position:relative}
+.pledge fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.pledge legend,.pledge .lb{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding:0}
+.pledge legend{margin-bottom:10px}
+.pledge .lb i{font-style:normal;font-weight:400;letter-spacing:0;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;justify-content:center;min-width:62px;padding:10px 14px;border:1.5px solid var(--rule);border-radius:3px;font-weight:600;font-size:15px;background:#fff;font-variant-numeric:tabular-nums;transition:background .15s,color .15s,border-color .15s}
+.chips label:hover span{border-color:var(--garnet)}
+.chips input:checked + span{border-color:var(--garnet);background:var(--garnet);color:#fff}
+.chips input:focus-visible + span{outline:3px solid var(--gold);outline-offset:2px}
+.field{display:grid;gap:6px;min-width:0}
+.field input{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--rule);border-radius:3px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.field input:focus{border-color:var(--garnet)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.plan{border-top:3px double var(--garnet);border-bottom:1px solid var(--rule);padding:16px 2px;display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.plan .per{font-family:var(--display);font-size:clamp(34px,4.4vw,44px);line-height:1}
+.plan .sub{font-size:15px;color:var(--muted)}
+.opts{display:grid;gap:9px}
+.opts label{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;cursor:pointer}
+.opts input{margin:5px 0 0;accent-color:var(--garnet);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pledge .err{color:var(--garnet);font-size:15px;font-weight:600}
+.pledge button[disabled]{opacity:.6;cursor:default}
+
 /* Timeline */
 .timeline{list-style:none;margin:0;padding:0;display:grid}
 .timeline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
@@ -229,6 +262,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
   .level .btn{grid-column:1/-1}
   .rows a,.rows > div{grid-template-columns:minmax(0,1fr);gap:4px}
   .timeline li{grid-template-columns:72px minmax(0,1fr);gap:14px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .frame{padding:22px}
   .nav a{padding:7px 9px}
   .frame{padding:22px}
 }
@@ -391,7 +426,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <span><b class="num" data-pct>9%</b> of goal</span>
           <span>Closes <b>April 17, 2027</b></span>
         </div>
-        <p style="margin-top:6px"><a class="btn btn-garnet" href="#give" data-donate>Give now</a></p>
+        <p style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-garnet" href="#give" data-donate>Give now</a><a class="btn btn-line" href="#give" data-goto-pledge>Pledge over time</a></p>
       </div>
       <div class="prose">
         <p class="eyebrow">Why now</p>
@@ -431,7 +466,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <div class="level"><span class="nm">Owl</span><span class="amt">$100</span><a class="btn btn-line" href="#give" data-donate data-amount="100">Give $100</a></div>
           <div class="level"><span class="nm">Benefactor</span><span class="amt">$50</span><a class="btn btn-line" href="#give" data-donate data-amount="50">Give $50</a></div>
         </div>
-        <p class="muted" style="margin-top:16px;font-size:15px">Any amount is welcome. Use the form to enter your own.</p>
+        <p class="muted" style="margin-top:16px;font-size:15px">Any amount is welcome. Use the form to enter your own, or <a href="#give" data-goto-pledge>pledge a larger gift over up to 5 years</a>.</p>
       </div>
       <div id="donate-form" style="display:grid;gap:20px;scroll-margin-top:90px">
         <div class="head" style="margin:0">
@@ -451,6 +486,84 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <h3>Other ways to give<span class="ph">To confirm</span></h3>
           <p>Venmo is fee-free for us: send to <a href="https://account.venmo.com/u/PsiUPhiDeltaAA" rel="noopener">@PsiUPhiDeltaAA</a> with your name and class year in the note.</p>
           <p>Giving $500 or more? Write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a> first and we will arrange a method that avoids card processing fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="pledge" style="scroll-margin-top:64px">
+    <div class="wrap split">
+      <div style="display:grid;gap:22px">
+        <div class="head" style="margin:0">
+          <p class="eyebrow">Multi-year pledge</p>
+          <h2>Pledge now, give over time.</h2>
+          <p class="lede" style="color:#EDE6E2">A pledge lets you make a larger commitment to <span data-campaign-name>Phi Delta 30</span> and spread it over up to 5 years. Your full pledge counts toward the goal today.</p>
+        </div>
+        <ul class="does">
+          <li><b>Choose your total</b>Pick an amount and spread it over 1 to 5 years.</li>
+          <li><b>Pay the first year now, or later</b>By card, by Venmo, or ask for a reminder.</li>
+          <li><b>We follow up each year</b>The Alumni Association reaches out when the next installment is due.</li>
+        </ul>
+        <p class="muted" style="font-size:15px">If your plans change, write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a> and we will update your pledge.</p>
+      </div>
+      <div>
+        <!-- PLEDGE FORM
+             Posts to the Google Form set in SITE.pledge below, which fills the response sheet.
+             Nothing is charged here. After submitting, the brother picks how to pay year 1. -->
+        <form class="frame pledge" id="pledge-form" novalidate>
+          <fieldset>
+            <legend>Total pledge</legend>
+            <div class="chips">
+              <label><input type="radio" name="amt" value="500"><span>$500</span></label>
+              <label><input type="radio" name="amt" value="1000" checked><span>$1,000</span></label>
+              <label><input type="radio" name="amt" value="2500"><span>$2,500</span></label>
+              <label><input type="radio" name="amt" value="5000"><span>$5,000</span></label>
+              <label><input type="radio" name="amt" value="other"><span>Other</span></label>
+            </div>
+            <div class="field" data-other hidden><label class="lb" for="pl-other">Your total, in dollars</label><input id="pl-other" type="number" inputmode="numeric" min="50" step="1" placeholder="1500"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Spread over</legend>
+            <div class="chips">
+              <label><input type="radio" name="yrs" value="1"><span>1 year</span></label>
+              <label><input type="radio" name="yrs" value="2"><span>2 years</span></label>
+              <label><input type="radio" name="yrs" value="3"><span>3 years</span></label>
+              <label><input type="radio" name="yrs" value="4"><span>4 years</span></label>
+              <label><input type="radio" name="yrs" value="5" checked><span>5 years</span></label>
+            </div>
+          </fieldset>
+          <div class="plan" aria-live="polite"><span class="per num" data-per>$200</span><span class="sub" data-plan>a year for 5 years, $1,000 in all</span></div>
+          <div class="two">
+            <div class="field"><label class="lb" for="pl-name">Name</label><input id="pl-name" autocomplete="name" required></div>
+            <div class="field"><label class="lb" for="pl-email">Email</label><input id="pl-email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label class="lb" for="pl-year">Class year</label><input id="pl-year" inputmode="numeric" maxlength="4" placeholder="2010" required></div>
+            <div class="field"><label class="lb" for="pl-class">Pledge class <i>(optional)</i></label><input id="pl-class" placeholder="Psi"></div>
+          </div>
+          <fieldset>
+            <legend>First year</legend>
+            <div class="opts">
+              <label><input type="radio" name="pay" value="card" checked><span>Pay the first year now by card</span></label>
+              <label><input type="radio" name="pay" value="venmo"><span>Pay the first year now by Venmo</span></label>
+              <label data-auto hidden><input type="radio" name="pay" value="auto"><span>Charge my card <b data-auto-amt></b> automatically each year</span></label>
+              <label><input type="radio" name="pay" value="later"><span>Send me a reminder instead</span></label>
+            </div>
+          </fieldset>
+          <div class="opts"><label><input type="checkbox" id="pl-roll" checked><span>List my name on the honor roll</span></label></div>
+          <div class="field"><label class="lb" for="pl-note">Note <i>(optional)</i></label><input id="pl-note"></div>
+          <input class="hp" id="pl-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="err" data-pl-error role="alert" hidden></p>
+          <div><button class="btn btn-garnet" type="submit">Make my pledge</button></div>
+          <p class="muted" style="font-size:14px">Nothing is charged when you submit. If you chose to pay now, that is the next step.</p>
+        </form>
+        <div class="frame pledge" id="pledge-done" hidden tabindex="-1">
+          <p class="eyebrow">Pledge recorded</p>
+          <h3 data-done-title>Thank you.</h3>
+          <p data-done-text></p>
+          <p data-done-next class="muted" style="font-size:15.5px"></p>
+          <div data-done-btn hidden><a class="btn btn-garnet" data-done-link rel="noopener" href="#give">Pay the first year</a></div>
+          <p class="muted" style="font-size:14px">Questions, or need to change your pledge? Write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a>.</p>
         </div>
       </div>
     </div>
@@ -483,6 +596,10 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <details open>
           <summary>Who holds the funds?</summary>
           <p>Contributions are held by the Phi Delta Alumni Association and spent on the priorities listed above.</p>
+        </details>
+        <details>
+          <summary>Can I spread my gift over several years?</summary>
+          <p>Yes. A pledge can be spread over up to 5 years. <a href="#give" data-goto-pledge>Make a pledge</a>, pay the first year now or later, and the Alumni Association follows up each year after that.</p>
         </details>
         <details>
           <summary>Will my name be listed?</summary>
@@ -741,6 +858,15 @@ const SITE = {
     donateUrl: "https://donate.stripe.com/9B614nfbK2vnbDF2BIbMQ01",
     duesUrl: "https://buy.stripe.com/aFa4gz9Rqee50Z1a4abMQ00"
   },
+  pledge: {
+    // Pledges post to the Google Form "261201 Phi Delta 30 Pledges (psiumw.org)", which fills a Google Sheet of the same name
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSegudcmxVywMpwSiYT3PAquR0wfrI3KEGdA28SYvSMFFDdsmg/formResponse",
+    fields: { name: "entry.261737333", email: "entry.517644039", year: "entry.1897218388", pledgeClass: "entry.1537275820",
+              total: "entry.196778597", years: "entry.1685692028", plan: "entry.1114651538", roll: "entry.579623298", note: "entry.916452821" },
+    min: 50,                         // smallest total pledge accepted
+    venmoUrl: "https://account.venmo.com/u/PsiUPhiDeltaAA",
+    autopay: {}                      // yearly dollars -> Stripe recurring payment link, e.g. { 100: "https://buy.stripe.com/..." }. Empty hides the option
+  },
   sample: { raised: 11400, donors: 31 }, // shown ONLY while draft is true, so the layout can be judged
   weekendStart: "2027-04-16"
 };
@@ -813,6 +939,111 @@ const SITE = {
       if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  // Pledge links: switch to the Give view and scroll to the pledge form
+  document.querySelectorAll("[data-goto-pledge]").forEach(a => {
+    a.addEventListener("click", ev => {
+      ev.preventDefault();
+      if (location.hash !== "#give") location.hash = "give";
+      current = show();
+      const f = document.getElementById("pledge");
+      if (f) requestAnimationFrame(() => f.scrollIntoView({ behavior: "smooth", block: "start" }));
+    });
+  });
+
+  // Multi-year pledge form
+  const pf = document.getElementById("pledge-form");
+  if (pf) {
+    const P = SITE.pledge;
+    const q = s => pf.querySelector(s);
+    const usd = n => "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    const picked = name => pf.querySelector('input[name="' + name + '"]:checked').value;
+    const state = () => {
+      const a = picked("amt");
+      const total = a === "other" ? Math.floor(Number(q("#pl-other").value) || 0) : Number(a);
+      const years = Number(picked("yrs"));
+      return { total, years, per: Math.round(total / years * 100) / 100 };
+    };
+    const render = () => {
+      const s = state();
+      q("[data-other]").hidden = picked("amt") !== "other";
+      q("[data-per]").textContent = usd(s.per);
+      q("[data-plan]").textContent = s.years === 1 ? "in a single year" : "a year for " + s.years + " years, " + usd(s.total) + " in all";
+      const autoUrl = s.years > 1 ? P.autopay[String(s.per)] : "";
+      const autoRow = q("[data-auto]");
+      autoRow.hidden = !autoUrl;
+      q("[data-auto-amt]").textContent = usd(s.per);
+      if (!autoUrl && picked("pay") === "auto") pf.querySelector('input[name="pay"][value="card"]').checked = true;
+    };
+    pf.addEventListener("input", render);
+    pf.addEventListener("change", render);
+    render();
+
+    pf.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const s = state();
+      const err = q("[data-pl-error]");
+      const v = id => q(id).value.trim();
+      const name = v("#pl-name"), email = v("#pl-email"), year = v("#pl-year");
+      let msg = "";
+      if (!(s.total >= P.min)) msg = "Enter a total pledge of at least " + usd(P.min) + ".";
+      else if (!name) msg = "Add your name.";
+      else if (!/^\S+@\S+\.\S+$/.test(email)) msg = "Add a valid email address.";
+      else if (!/^(19|20)\d{2}$/.test(year)) msg = "Add your class year as 4 digits, like 2010.";
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      err.hidden = true;
+
+      const pay = picked("pay");
+      const payText = { card: "year 1 by card", venmo: "year 1 by Venmo", auto: "automatic yearly card charge", later: "send a reminder" }[pay];
+      const body = new URLSearchParams();
+      body.set(P.fields.name, name);
+      body.set(P.fields.email, email);
+      body.set(P.fields.year, year);
+      body.set(P.fields.pledgeClass, v("#pl-class"));
+      body.set(P.fields.total, String(s.total));
+      body.set(P.fields.years, String(s.years));
+      body.set(P.fields.plan, usd(s.per) + " a year; " + payText);
+      body.set(P.fields.roll, q("#pl-roll").checked ? "List my name" : "Anonymous");
+      body.set(P.fields.note, v("#pl-note"));
+
+      const btn = pf.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = "Sending...";
+      try {
+        // The hidden field stays empty for people. Anything that fills it is a bot, and is dropped quietly.
+        if (!q("#pl-site").value) await fetch(P.formUrl, { method: "POST", mode: "no-cors", body });
+      } catch (e) {
+        err.textContent = "We could not send your pledge. Please email it to " + SITE.contactEmail + ".";
+        err.hidden = false; btn.disabled = false; btn.textContent = "Make my pledge";
+        return;
+      }
+
+      const done = document.getElementById("pledge-done");
+      const d = sel => done.querySelector(sel);
+      d("[data-done-title]").textContent = "Thank you, " + name.split(/\s+/)[0] + ".";
+      d("[data-done-text]").textContent = "Your pledge of " + usd(s.total) + (s.years === 1 ? "" : " over " + s.years + " years, " + usd(s.per) + " a year,") + " is recorded.";
+      const link = d("[data-done-link]"), box = d("[data-done-btn]"), next = d("[data-done-next]");
+      box.hidden = false;
+      if (pay === "card") {
+        link.href = c.donateUrl + "?prefilled_amount=" + Math.round(s.per * 100);
+        link.textContent = "Pay " + usd(s.per) + " by card";
+        next.textContent = "One step left: pay the first year through our secure checkout.";
+      } else if (pay === "venmo") {
+        link.href = P.venmoUrl;
+        link.textContent = "Open Venmo";
+        next.textContent = "One step left: send " + usd(s.per) + " to @PsiUPhiDeltaAA with your name and class year in the note.";
+      } else if (pay === "auto") {
+        link.href = P.autopay[String(s.per)];
+        link.textContent = "Set up " + usd(s.per) + " a year";
+        next.textContent = "One step left: set up the yearly card charge through our secure checkout.";
+      } else {
+        box.hidden = true;
+        next.textContent = "We will send a reminder when the first installment is due.";
+      }
+      pf.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+  }
 })();
 </script>
 </body>
