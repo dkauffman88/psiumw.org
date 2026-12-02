@@ -6,7 +6,7 @@
 <script>if(location.protocol==="http:"&&/(^|\.)psiumw\.org$/.test(location.hostname)){location.replace("https://psiumw.org"+location.pathname+location.search+location.hash)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phi Delta of Psi Upsilon</title>
-<meta name="description" content="The Phi Delta Chapter of Psi Upsilon at the University of Mary Washington. Chartered 1996. Alumni news, the 30th Anniversary Weekend and the Phi Delta 30 campaign.">
+<meta name="description" content="The Phi Delta Chapter of Psi Upsilon at the University of Mary Washington. Chartered in 1996, in a fraternity founded in 1833. The 30th Anniversary Weekend, the Phi Delta 30 campaign and alumni news.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23150C0E'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23C6A14A'%3E%CE%A6%CE%94%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,6 +214,15 @@ section.band.dark .frame .muted{color:var(--muted)}
 .shot{margin:0;border:1px solid var(--rule);background:#fff;padding:6px}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);object-fit:cover;background:#E9E1DC}
 .shot figcaption{font-size:13.5px;color:var(--muted);padding:8px 4px 2px}
+.lineage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 34px}
+.lineage h3,.lineage-pd h3{font-size:23px;color:var(--gold);padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid rgba(230,215,172,.3)}
+.lineage ul,.lineage-pd ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.lineage li b,.lineage-pd li b{display:block;font-family:var(--display);font-weight:400;font-size:19.5px;line-height:1.2;color:#fff}
+.lineage li small,.lineage-pd li small{display:block;font-size:13.5px;line-height:1.4;color:#CFC5C1;margin-top:3px}
+.lineage-pd{margin-top:48px}
+.lineage-pd ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px}
+@media (max-width:940px){.lineage{grid-template-columns:repeat(2,minmax(0,1fr))}.lineage-pd ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.lineage{grid-template-columns:minmax(0,1fr)}}
 .heraldry{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:flex-end;margin:34px 0 0}
 .heraldry figure{margin:0;text-align:center}
 .heraldry img{display:block;height:190px;width:auto;margin:0 auto}
@@ -349,7 +358,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       <div>
         <p class="eyebrow">Phi Delta Chapter of Psi Upsilon</p>
         <h1>30 years <em>in the bonds.</em></h1>
-        <p class="lede">Chartered at Mary Washington in 1996. This April, brothers from every class come back to Fredericksburg to celebrate, and to set the chapter up for its next 30.</p>
+        <p class="lede">Chartered at Mary Washington on April 28, 1996. This April, brothers of every class return to Fredericksburg to honor 30 years of Phi Delta and to secure the next 30.</p>
         <div class="cta">
           <a class="btn btn-gold" href="#give">Give to <span data-campaign-name>Phi Delta 30</span></a>
           <a class="btn btn-ghost" href="#alumni">Anniversary weekend</a>
@@ -371,7 +380,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       <div class="head" style="margin:0">
         <p class="eyebrow">The anniversary campaign</p>
         <h2><span data-campaign-name>Phi Delta 30</span><span class="ph">Name to confirm</span></h2>
-        <p class="lede">The Alumni Association is raising funds for the chapter in its anniversary year. Every brother who gives is honored at the celebration in April.</p>
+        <p class="lede">In its 30th year, the brothers of Phi Delta are investing in the chapter's future. Every brother who gives is entered on the honor roll and recognized at the anniversary banquet.</p>
         <p><a class="btn btn-garnet" href="#give">See the campaign</a></p>
       </div>
       <div class="frame meter" data-meter>
@@ -396,10 +405,11 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap split">
       <div class="prose">
         <p class="eyebrow">Who we are</p>
-        <h2>A small chapter of an old fraternity.</h2>
-        <p>Psi Upsilon was founded at Union College on November 24, 1833. Phi Delta joined the roll on April 28, 1996 at what was then Mary Washington College, and has been part of life in Fredericksburg ever since.</p>
-        <p>The Phi Delta Alumni Association keeps brothers connected after graduation and stands behind the undergraduate chapter: it covers the chapter's insurance, funds scholarships for undergraduate brothers and brings alumni back for homecoming.</p>
-        <p><a href="#about">More about the chapter and the fraternity</a></p>
+        <h2>30 years in the bonds. A tradition since 1833.</h2>
+        <p>Psi Upsilon was founded at Union College on November 24, 1833, and is one of the oldest college fraternities in North America. Phi Delta received its charter on April 28, 1996, and for 30 years its brothers have carried that tradition at Mary Washington.</p>
+        <p>Every brother initiated here joins a line that includes 2 presidents of the United States, a prime minister of Canada and justices of the Supreme Court.</p>
+        <p>Membership does not end at graduation. The Phi Delta Alumni Association keeps brothers in the bonds for life and stands behind the men who carry the chapter today: it covers the chapter's insurance, funds scholarships for undergraduate brothers and brings alumni home each fall.</p>
+        <p><a href="#about">The chapter, the fraternity and its distinguished alumni</a></p>
       </div>
       <div>
         <p class="eyebrow" style="margin-bottom:14px">The 5 values of Psi Upsilon</p>
@@ -410,6 +420,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <li>Responsible Social Conduct</li>
           <li>Service to Society</li>
         </ul>
+        <div class="heraldry" style="justify-content:center"><figure><img src="photos/psi-upsilon-coat-of-arms.png" width="304" height="327" loading="lazy" decoding="async" alt="The Psi Upsilon coat of arms"><figcaption>"Unto us has befallen a mighty friendship."</figcaption></figure></div>
       </div>
     </div>
   </section>
@@ -434,8 +445,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
   <section class="band">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Phi Delta in the news</p>
-        <h2>From the wider fraternity</h2>
+        <p class="eyebrow">Recognition</p>
+        <h2>Phi Delta in the fraternity's record</h2>
       </div>
       <div class="rows">
         <a href="https://psiu.org/news/" rel="noopener">
@@ -461,7 +472,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap">
       <p class="eyebrow">The anniversary campaign</p>
       <h1><span data-campaign-name>Phi Delta 30</span><span class="ph">Name to confirm</span></h1>
-      <p class="lede">Brothers of Psi Upsilon aspire to moral, intellectual and social excellence. For 30 years Phi Delta has lived that out at Mary Washington. This campaign makes sure the chapter is still here, and stronger, for the brothers who come next.</p>
+      <p class="lede">Brothers of Psi Upsilon aspire to moral, intellectual and social excellence. For 30 years Phi Delta has upheld that standard at Mary Washington. This campaign is how our generation hands the chapter on, stronger, to the brothers who follow.</p>
     </div>
   </section>
 
@@ -485,7 +496,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow">Why now</p>
         <h2>One weekend, one goal.</h2>
         <p>The campaign runs through the 30th Anniversary Weekend in Fredericksburg, April 16-17, 2027. Every donor is recognized at the celebration, with a toast to our largest benefactors.</p>
-        <p>Last time we did this, for Phi Delta 25, 38 brothers gave $15,000. We would like to beat both numbers.</p>
+        <p>For Phi Delta 25, 38 brothers gave $15,000. The 30th should surpass both.</p>
       </div>
     </div>
   </section>
@@ -494,8 +505,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap">
       <div class="head" style="margin-bottom:26px">
         <p class="eyebrow">Honor roll</p>
-        <h2>Brothers who have stepped up</h2>
-        <p class="muted">Every pledge and gift to <span data-campaign-name>Phi Delta 30</span> is listed here by level, and recognized at the celebration in April.</p>
+        <h2>The <span data-campaign-name>Phi Delta 30</span> Honor Roll</h2>
+        <p class="muted">Every brother who pledges or gives to <span data-campaign-name>Phi Delta 30</span> is entered here by level and recognized at the anniversary banquet in April.</p>
       </div>
       <!-- Names come from SITE.honorRoll below. Levels with no names yet are hidden. -->
       <div class="roll" data-roll>
@@ -511,14 +522,14 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
   <section class="band">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Where the money goes</p>
+        <p class="eyebrow">What your gift sustains</p>
         <h2>4 priorities<span class="ph">Draft from board notes</span></h2>
       </div>
       <div class="cols4">
-        <div class="card"><h3>Chapter house fund</h3><p>A long-term fund toward a home for the chapter.</p></div>
+        <div class="card"><h3>Chapter house fund</h3><p>A long-term fund toward a permanent home for the chapter.</p></div>
         <div class="card"><h3>Scholarships</h3><p>Awards for undergraduate brothers, who apply to the Alumni Association.</p></div>
-        <div class="card"><h3>Chapter support</h3><p>Insurance and new member fees, so the cost of brotherhood stays within reach.</p></div>
-        <div class="card"><h3>Alumni events</h3><p>Homecoming, reunions and the gatherings that bring brothers back.</p></div>
+        <div class="card"><h3>Chapter support</h3><p>Insurance and new member fees, so that cost never stands between a good man and the bonds.</p></div>
+        <div class="card"><h3>Alumni events</h3><p>Homecoming, reunions and the traditions that bring brothers home.</p></div>
       </div>
     </div>
   </section>
@@ -528,7 +539,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       <div>
         <div class="head">
           <p class="eyebrow">Giving levels</p>
-          <h2>Pick your level<span class="ph">Levels from Phi Delta 25</span></h2>
+          <h2>Choose your level<span class="ph">Levels from Phi Delta 25</span></h2>
         </div>
         <div class="levels">
           <div class="level"><span class="nm">Diamond<small>Includes 2 banquet tickets</small></span><span class="amt">$1,000</span><a class="btn btn-line" href="#give" data-venmo data-amount="1000" data-note="gift">Give $1,000</a></div>
@@ -684,10 +695,10 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap split">
       <div class="prose">
         <p class="eyebrow">Phi Delta</p>
-        <h2>At Mary Washington since 1996</h2>
-        <p>Phi Delta is the Psi Upsilon chapter at the University of Mary Washington in Fredericksburg, Virginia. It was chartered on April 28, 1996, when the school was still Mary Washington College. Today the chapter counts 240 living alumni.</p>
-        <p>Service has been part of the chapter from the start. Phi Delta has earned Psi Upsilon's Clasped Hands Award for excellence in philanthropy, and brothers have raised money for causes including the American Cancer Society's Relay For Life.</p>
-        <p>Brothers sign their names with chapter and class year, so you will see alumni listed here as, for example, Phi Delta '10. Each pledge class also takes the next letter of the Greek alphabet. The first was Alpha, and after Omega the chapter began again at Alpha Alpha.</p>
+        <h2>Three decades at Mary Washington</h2>
+        <p>Phi Delta is the chapter of Psi Upsilon at the University of Mary Washington in Fredericksburg, Virginia. It received its charter on April 28, 1996, when the school was still Mary Washington College. Today 240 living alumni carry its name.</p>
+        <p>Service is part of the chapter's character. Phi Delta has earned Psi Upsilon's Clasped Hands Award for excellence in philanthropy, hosted the fraternity's Convention in 2011, and counts among its alumni a recipient of the Distinguished Alumni Service Award. Brothers have raised money for causes including the American Cancer Society's Relay For Life.</p>
+        <p>By tradition, brothers sign their names with chapter and class year, as in Phi Delta '10. Each pledge class takes the next letter of the Greek alphabet. The first was Alpha, and after Omega the chapter began again at Alpha Alpha.</p>
         <div class="slot"><div><b>Chapter history goes here</b><br>Founding brothers, the charter, houses, traditions and milestones, written by the alumni who were there.</div></div>
         <div class="slot"><div><b>Chapter photos</b><br>Composites, reunion and homecoming photos.</div></div>
       </div>
@@ -695,9 +706,12 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow" style="margin-bottom:14px">Timeline</p>
         <ol class="timeline">
           <li><span class="yr">1833</span><p>Psi Upsilon is founded at Union College on November 24 by 7 students.</p></li>
+          <li><span class="yr">1841</span><p>Psi Upsilon holds the first fraternity convention.</p></li>
+          <li><span class="yr">1850</span><p>The fraternity issues the first fraternity magazine.</p></li>
           <li><span class="yr">1878</span><p>The fraternity adopts garnet and gold as its colors.</p></li>
           <li><span class="yr">1996</span><p>The Phi Delta Chapter is chartered at Mary Washington on April 28.</p></li>
           <li><span class="yr">2011</span><p>Phi Delta hosts the Psi Upsilon Convention.</p></li>
+          <li><span class="yr">2015</span><p>Alumni give $5,000 for the Phi Delta Memorial Bench on campus.</p></li>
           <li><span class="yr">2022</span><p>Phi Delta 25: 38 brothers give $15,000, and the 25th anniversary celebration becomes the largest alumni event in chapter history.</p></li>
           <li><span class="yr">2026</span><p>James Platner, Phi Delta '10, receives the fraternity's Distinguished Alumni Service Award.</p></li>
           <li><span class="yr">2026</span><p>Phi Delta turns 30 on April 28. In November the Alumni Association awards $500 in undergraduate scholarships.</p></li>
@@ -753,6 +767,61 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     </div>
   </section>
 
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">In the bonds before us</p>
+        <h2>Distinguished brothers of Psi Upsilon</h2>
+        <p class="muted" style="max-width:760px">Every brother initiated at Phi Delta joins a line that includes 2 presidents of the United States, a prime minister of Canada and justices of the Supreme Court. These are a few of the names on the fraternity's roll.</p>
+      </div>
+      <div class="lineage">
+        <div><h3>Public life</h3><ul>
+          <li><b>Chester A. Arthur</b><small>Theta 1848 &middot; 21st President of the United States</small></li>
+          <li><b>William Howard Taft</b><small>Beta 1878 &middot; 27th President and Chief Justice of the United States</small></li>
+          <li><b>Nelson A. Rockefeller</b><small>Zeta 1930 &middot; Vice President of the United States</small></li>
+          <li><b>Paul Martin</b><small>Nu 1961 &middot; 21st Prime Minister of Canada</small></li>
+          <li><b>John Paul Stevens</b><small>Omega 1941 &middot; Justice of the Supreme Court</small></li>
+          <li><b>Owen J. Roberts</b><small>Tau 1895 &middot; Justice of the Supreme Court</small></li>
+          <li><b>Henry L. Stimson</b><small>Beta 1888 &middot; Secretary of War and Secretary of State</small></li>
+          <li><b>William H. Webster</b><small>Gamma 1945 &middot; Director of the FBI and of the CIA</small></li>
+        </ul></div>
+        <div><h3>Enterprise</h3><ul>
+          <li><b>Thomas J. Watson Jr.</b><small>Sigma 1937 &middot; President of IBM</small></li>
+          <li><b>William C. Ford</b><small>Phi 1947 &middot; Owner of the Detroit Lions</small></li>
+          <li><b>Robert O. Anderson</b><small>Omega 1939 &middot; Founder of Atlantic Richfield</small></li>
+          <li><b>A.G. Lafley</b><small>Psi 1969 &middot; Chief executive of Procter &amp; Gamble</small></li>
+          <li><b>Peter H. Coors</b><small>Chi 1969 &middot; Chairman of Molson Coors</small></li>
+          <li><b>Tony Fadell</b><small>Phi 1991 &middot; Co-creator of the iPhone, co-founder of Nest</small></li>
+        </ul></div>
+        <div><h3>Arts and letters</h3><ul>
+          <li><b>Horatio Alger Jr.</b><small>Alpha 1852 &middot; Author of more than 100 books</small></li>
+          <li><b>Archibald MacLeish</b><small>Beta 1915 &middot; Poet and Librarian of Congress</small></li>
+          <li><b>Gilbert H. Grosvenor</b><small>Gamma 1897 &middot; Editor of National Geographic</small></li>
+          <li><b>Charles Brackett</b><small>Xi 1915 &middot; Co-writer of Sunset Boulevard</small></li>
+          <li><b>Dan Brown</b><small>Gamma 1986 &middot; Author of The Da Vinci Code</small></li>
+          <li><b>Michael Bay</b><small>Xi 1986 &middot; Film director</small></li>
+        </ul></div>
+        <div><h3>Scholarship and sport</h3><ul>
+          <li><b>Nicholas Murray Butler</b><small>Lambda 1882 &middot; President of Columbia, Nobel Peace Prize</small></li>
+          <li><b>A. Whitney Griswold</b><small>Beta 1929 &middot; 16th President of Yale</small></li>
+          <li><b>Nathan D. Abbott</b><small>Beta 1877 &middot; First dean of Stanford Law School</small></li>
+          <li><b>Amos Alonzo Stagg</b><small>Beta 1888 &middot; Football coach and innovator</small></li>
+          <li><b>Jay Berwanger</b><small>Omega 1936 &middot; First winner of the Heisman Trophy</small></li>
+          <li><b>Bud Wilkinson</b><small>Mu 1937 &middot; College Football Hall of Fame coach</small></li>
+        </ul></div>
+      </div>
+      <div class="lineage-pd">
+        <h3>Phi Delta's own honors</h3>
+        <ul>
+          <li><b>Distinguished Alumni Service Award</b><small>James Platner, Phi Delta '10, honored by the fraternity in 2026</small></li>
+          <li><b>Clasped Hands Award</b><small>Awarded to the chapter for excellence in philanthropy</small></li>
+          <li><b>Host of the Psi Upsilon Convention</b><small>Hosted by the chapter in 2011</small></li>
+        </ul>
+      </div>
+      <p style="margin-top:34px"><a class="btn btn-ghost" href="https://psiu.org/alumni/distinguished-alumni/" rel="noopener">The fraternity's full list at psiu.org</a></p>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap">
       <div class="head">
@@ -777,7 +846,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap">
       <p class="eyebrow">Alumni</p>
       <h1>Come back to Fredericksburg</h1>
-      <p class="lede">The Phi Delta Alumni Association keeps brothers in touch, runs reunions and supports the undergraduate chapter.</p>
+      <p class="lede">Brotherhood in Psi Upsilon is for life. The Phi Delta Alumni Association keeps 3 decades of brothers connected, gathers them each year and stands behind the undergraduate chapter.</p>
     </div>
   </section>
 
@@ -789,9 +858,9 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <div class="yr">2027</div>
       </div>
       <div class="prose">
-        <p class="eyebrow">The big one</p>
+        <p class="eyebrow">The 30th</p>
         <h2>30th Anniversary Weekend</h2>
-        <p>Friday and Saturday, April 16-17, 2027, in Fredericksburg, Virginia. A full weekend to celebrate 30 years of Phi Delta with brothers from every class and the undergraduate chapter. The anniversary banquet is Saturday night, April 17, at Brock's Riverside Grill.</p>
+        <p>Friday and Saturday, April 16-17, 2027, in Fredericksburg, Virginia. A full weekend to honor 30 years of Phi Delta, with brothers of every class and the undergraduate chapter. The anniversary banquet is Saturday night, April 17, at Brock's Riverside Grill.</p>
         <p>74 brothers and guests came to the 25th. This time the goal is 100.<span data-coming-line hidden> <a href="#alumni" data-goto-coming></a></span><span class="ph">To confirm</span></p>
       </div>
       <div class="count"><b data-days>136</b><span>days to go</span></div>
@@ -893,14 +962,14 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
   <section class="band tint">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">The alumni year</p>
-        <h2>Where you will find us</h2>
+        <p class="eyebrow">Traditions</p>
+        <h2>The alumni year</h2>
       </div>
       <div style="margin-bottom:28px"><figure class="shot" style="--ar:16/7;"><a href="photos/homecoming-tailgate.jpg"><img src="photos/homecoming-tailgate.jpg" width="1400" height="886" loading="lazy" decoding="async" alt="Alumni and brothers at a fall tailgate with Psi Upsilon pumpkins"></a><figcaption>A fall tailgate</figcaption></figure></div>
       <div class="rows">
-        <div><span class="when">Winter</span><span class="what">Keg Bowl<small>The annual flag football game, alumni against the undergraduates.</small></span><span class="go">Date to come</span></div>
+        <div><span class="when">Winter</span><span class="what">Keg Bowl<small>A chapter tradition every winter: alumni against the undergraduates in flag football.</small></span><span class="go">Date to come</span></div>
         <div><span class="when">Summer</span><span class="what">Summer get-together<small>A casual meetup for brothers in the area.</small></span><span class="go">Date to come</span></div>
-        <div><span class="when">October</span><span class="what">Homecoming at UMW<small>Tailgate with the undergraduate chapter. 2026 drew the best turnout in years.</small></span><span class="go">Date to come</span></div>
+        <div><span class="when">October</span><span class="what">Homecoming at UMW<small>Brothers come home to tailgate with the undergraduate chapter. 2026 drew the best turnout in years.</small></span><span class="go">Date to come</span></div>
         <div><span class="when">December</span><span class="what">Holiday party<small>Ugly sweaters in Arlington. Brothers from all chapters, spouses and partners welcome.</small></span><span class="go">Date to come</span></div>
         <div><span class="when">April 2027</span><span class="what">30th Anniversary Weekend<small>April 16-17 in Fredericksburg.</small></span><span class="go">Save the date</span></div>
       </div>
@@ -937,8 +1006,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap split">
       <div class="prose">
         <p class="eyebrow">The Alumni Association</p>
-        <h2>Run by brothers, for the chapter</h2>
-        <p>The Phi Delta Alumni Association is a volunteer board of alumni. It meets each quarter and works through 4 committees: Finance, Undergraduate, Events and Communications.</p>
+        <h2>Stewards of the chapter</h2>
+        <p>The Phi Delta Alumni Association is led by a volunteer board of alumni who serve as stewards of the chapter. The board meets each quarter and works through 4 committees: Finance, Undergraduate, Events and Communications.</p>
         <p class="eyebrow" style="margin-top:8px">What the association does<span class="ph">To confirm</span></p>
         <ul class="does">
           <li><b>Covers the chapter's insurance</b>Paid in full for 2026-27, so undergraduate dues go to chapter life.</li>
@@ -956,8 +1025,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       </div>
       <div class="prose">
         <p class="eyebrow">For UMW students</p>
-        <h2>Thinking about Psi U?</h2>
-        <p>The undergraduate chapter is small and close, with 30 years of alumni behind it. If you are a student at Mary Washington and want to meet the brothers, write to us and we will connect you.</p>
+        <h2>Considering Psi Upsilon?</h2>
+        <p>Membership in Psi Upsilon is by invitation and lasts for life. The undergraduate chapter is small and close-knit, with 240 alumni and a tradition that began in 1833 behind it. If you are a student at Mary Washington and would like to meet the brothers, write to us and we will make the introduction.</p>
         <p>Cost should not keep anyone out. Alumni help with the cost of joining.<span class="ph">To confirm</span></p>
         <p><a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a><span class="ph">To confirm</span></p>
         <p><a class="btn btn-line" href="https://shoppsiu.com/" rel="noopener">Shop Psi U merchandise</a></p>
