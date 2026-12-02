@@ -199,6 +199,15 @@ section.band.dark .frame .muted{color:var(--muted)}
 .coming-head{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
 .coming-head .big{font-family:var(--display);font-size:clamp(44px,6vw,68px);line-height:1}
 
+/* Photos */
+.shot{margin:0;border:1px solid var(--rule);background:#fff;padding:6px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);object-fit:cover;background:#E9E1DC}
+.shot figcaption{font-size:13.5px;color:var(--muted);padding:8px 4px 2px}
+.shot a{display:block}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+section.band.dark .shot{background:transparent;border-color:rgba(198,161,74,.5)}
+section.band.dark .shot figcaption{color:var(--gold-soft)}
+
 /* Timeline */
 .timeline{list-style:none;margin:0;padding:0;display:grid}
 .timeline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
@@ -270,6 +279,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr);gap:40px}
   .plate{max-width:340px}
   .cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols3{grid-template-columns:minmax(0,1fr)}
   .roll{grid-template-columns:repeat(2,minmax(0,1fr))}
   .event{grid-template-columns:minmax(0,1fr);gap:24px;justify-items:start}
@@ -365,6 +375,9 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
   </section>
 
   <section class="band tint">
+    <div class="wrap" style="margin-bottom:44px">
+      <figure class="shot" style="--ar:1600/721;"><a href="photos/campus-bench-group.jpg"><img src="photos/campus-bench-group.jpg" width="1600" height="721" loading="lazy" decoding="async" alt="A large group of Phi Delta brothers on campus with the Psi Upsilon flag"></a></figure>
+    </div>
     <div class="wrap split">
       <div class="prose">
         <p class="eyebrow">Who we are</p>
@@ -679,6 +692,25 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     </div>
   </section>
 
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Photos</p>
+        <h2>Phi Delta through the years</h2>
+      </div>
+      <div class="gallery">
+        <figure class="shot" style="--ar:4/3;"><a href="photos/spirit-rock.jpg"><img src="photos/spirit-rock.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Brothers sitting on the campus spirit rock, painted with Psi Upsilon in garnet and gold"></a><figcaption>The spirit rock in garnet and gold</figcaption></figure>
+        <figure class="shot" style="--ar:4/3;"><a href="photos/relay-for-life-rock.jpg"><img src="photos/relay-for-life-rock.jpg" width="1400" height="787" loading="lazy" decoding="async" alt="Brothers and friends at the spirit rock painted for Relay For Life, holding the chapter flag"></a><figcaption>Relay For Life</figcaption></figure>
+        <figure class="shot" style="--ar:4/3;"><a href="photos/out-of-the-darkness-walk.jpg"><img src="photos/out-of-the-darkness-walk.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Brothers at an Out of the Darkness community walk"></a><figcaption>Out of the Darkness walk</figcaption></figure>
+        <figure class="shot" style="--ar:4/3;"><a href="photos/bench-dedication.jpg"><img src="photos/bench-dedication.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Brothers standing behind a wooden bench on campus"></a><figcaption>A spring day on campus</figcaption></figure>
+        <figure class="shot" style="--ar:4/3;"><a href="photos/winter-group.jpg"><img src="photos/winter-group.jpg" width="960" height="720" loading="lazy" decoding="async" alt="A large group of brothers outside in the snow"></a><figcaption>A snow day</figcaption></figure>
+        <figure class="shot" style="--ar:4/3;"><a href="photos/flag-football.jpg"><img src="photos/flag-football.jpg" width="960" height="720" loading="lazy" decoding="async" alt="A large group after a flag football game"></a><figcaption>Flag football</figcaption></figure>
+        <figure class="shot" style="--ar:4/3;"><a href="photos/intramural-night.jpg"><img src="photos/intramural-night.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Brothers on a turf field at night"></a><figcaption>Under the lights</figcaption></figure>
+        <figure class="shot" style="--ar:4/3;"><a href="photos/anniversary-lineup.jpg"><img src="photos/anniversary-lineup.jpg" width="1400" height="930" loading="lazy" decoding="async" alt="Brothers in jackets and ties lined up at a banquet"></a><figcaption>Dressed for the occasion</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="band tint">
     <div class="wrap split">
       <div class="prose">
@@ -752,6 +784,9 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <a href="#alumni" data-goto-tickets><span class="when">Tickets</span><span class="what">Banquet tickets are on sale<small><span data-tix-blurb>$75 for alumni and guests</span>, $50 for recent graduates. Look for the Phi Delta welcome table in the hotel lobby when you arrive.</small></span><span class="go">Get tickets &rarr;</span></a>
         <a href="#give"><span class="when">Campaign</span><span class="what">Donors to <span data-campaign-name>Phi Delta 30</span> are honored at the celebration</span><span class="go">Give &rarr;</span></a>
       </div>
+    </div>
+    <div class="wrap" style="margin-top:40px">
+      <figure class="shot" style="--ar:16/9;"><a href="photos/anniversary-flag.jpg"><img src="photos/anniversary-flag.jpg" width="1600" height="977" loading="lazy" decoding="async" alt="A large group of brothers in jackets and ties around the Psi Upsilon flag at a banquet"></a><figcaption>The 20th anniversary celebration. The 30th is next.</figcaption></figure>
     </div>
   </section>
 
@@ -841,6 +876,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow">The alumni year</p>
         <h2>Where you will find us</h2>
       </div>
+      <div style="margin-bottom:28px"><figure class="shot" style="--ar:16/7;"><a href="photos/homecoming-tailgate.jpg"><img src="photos/homecoming-tailgate.jpg" width="1400" height="886" loading="lazy" decoding="async" alt="Alumni and brothers at a fall tailgate with Psi Upsilon pumpkins"></a><figcaption>A fall tailgate</figcaption></figure></div>
       <div class="rows">
         <div><span class="when">Winter</span><span class="what">Keg Bowl<small>The annual flag football game, alumni against the undergraduates.</small></span><span class="go">Date to come</span></div>
         <div><span class="when">Summer</span><span class="what">Summer get-together<small>A casual meetup for brothers in the area.</small></span><span class="go">Date to come</span></div>
