@@ -181,6 +181,16 @@ section.band.dark .frame .muted{color:var(--muted)}
 .pledge .err{color:var(--garnet);font-size:15px;font-weight:600}
 .pledge button[disabled]{opacity:.6;cursor:default}
 
+/* Ticket order */
+.qty{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:4px 16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.qty:first-of-type{border-top:3px double var(--garnet)}
+.qty b{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.3;display:block}
+.qty small{font-size:13.5px;color:var(--muted);display:block;line-height:1.45}
+.qty input{font:inherit;font-size:17px;padding:9px 8px;border:1.5px solid var(--rule);border-radius:3px;background:#fff;color:var(--ink);width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.qty input:focus{border-color:var(--garnet)}
+.price{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.level .amt small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:0}
+
 /* Timeline */
 .timeline{list-style:none;margin:0;padding:0;display:grid}
 .timeline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
@@ -333,13 +343,13 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       </div>
       <div class="frame meter" data-meter>
         <div class="figs">
-          <span class="raised num" data-raised>$2,600</span>
+          <span class="raised num" data-raised>$4,400</span>
           <span class="of">pledged of <b class="num" data-goal>$30,000</b> goal<span class="ph" data-sample>Sample figures</span></span>
         </div>
-        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9" data-bar><i></i></div>
+        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" data-bar><i></i></div>
         <div class="facts">
-          <span><b class="num" data-donors>4</b> donors</span>
-          <span><b class="num" data-pct>9%</b> of goal</span>
+          <span><b class="num" data-donors>13</b> donors</span>
+          <span><b class="num" data-pct>15%</b> of goal</span>
           <span>Closes at the celebration, <b>April 17, 2027</b></span>
         </div>
       </div>
@@ -379,7 +389,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow">Save the date</p>
         <h2>30th Anniversary Weekend</h2>
         <p>Friday and Saturday in Fredericksburg, Virginia, with the anniversary banquet at Brock's Riverside Grill on Saturday night. Many brothers are staying at The Publisher, downtown. Tickets and the room block open soon.</p>
-        <p><a class="btn btn-ghost" href="#alumni">Weekend details</a></p>
+        <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="#alumni" data-goto-tickets>Get tickets</a><a class="btn btn-ghost" href="#alumni">Weekend details</a></p>
       </div>
       <div class="count"><b data-days>136</b><span>days to go</span></div>
     </div>
@@ -423,13 +433,13 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap split">
       <div class="frame meter" data-meter>
         <div class="figs">
-          <span class="raised num" data-raised>$2,600</span>
+          <span class="raised num" data-raised>$4,400</span>
           <span class="of">pledged of <b class="num" data-goal>$30,000</b> goal<span class="ph" data-sample>Sample figures</span></span>
         </div>
-        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9" data-bar><i></i></div>
+        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" data-bar><i></i></div>
         <div class="facts">
-          <span><b class="num" data-donors>4</b> donors</span>
-          <span><b class="num" data-pct>9%</b> of goal</span>
+          <span><b class="num" data-donors>13</b> donors</span>
+          <span><b class="num" data-pct>15%</b> of goal</span>
           <span>Closes <b>April 17, 2027</b></span>
         </div>
         <p class="muted" style="font-size:14.5px" data-roll-line hidden></p>
@@ -731,8 +741,72 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <div><span class="when">Friday</span><span class="what">April 16: bourbon at the Ironclad<small>An informal night for brothers who come in early, at the Ironclad's bourbon tasting room downtown. You do not need to be staying there.</small></span><span class="go">Time to come</span></div>
         <div><span class="when">Saturday</span><span class="what">April 17: the anniversary banquet at Brock's Riverside Grill<small>503 Sophia Street, Fredericksburg, VA 22401. The main event, with a toast to campaign donors. Dates and guests are welcome. It is planned as an adults' evening.<span class="ph">To confirm</span></small></span><span class="go">Time to come</span></div>
         <a href="https://www.marriott.com/RICTX" rel="noopener"><span class="when">Hotel</span><span class="what">The Publisher, Downtown Fredericksburg<small>Where many brothers are staying. 711 William Street, walking distance to campus. A Phi Delta room block for Friday and Saturday nights is being finalized, expected at about $205-$215 per night. Book 1 night or 2.<span class="ph">Rate to confirm</span></small></span><span class="go">Booking link to come</span></a>
-        <div><span class="when">Tickets</span><span class="what">On sale soon<small>Lower prices are planned for recent graduates. Look for the Phi Delta welcome table in the hotel lobby when you arrive.<span class="ph">To confirm</span></small></span><span class="go">Coming soon</span></div>
+        <a href="#alumni" data-goto-tickets><span class="when">Tickets</span><span class="what">Banquet tickets are on sale<small><span data-tix-blurb>$75 for alumni and guests</span>, $50 for recent graduates. Look for the Phi Delta welcome table in the hotel lobby when you arrive.</small></span><span class="go">Get tickets &rarr;</span></a>
         <a href="#give"><span class="when">Campaign</span><span class="what">Donors to <span data-campaign-name>Phi Delta 30</span> are honored at the celebration</span><span class="go">Give &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tickets" style="scroll-margin-top:64px">
+    <div class="wrap split">
+      <div>
+        <div class="head">
+          <p class="eyebrow">Tickets</p>
+          <h2>Anniversary banquet tickets</h2>
+          <p class="lede">Saturday, April 17, 2027, at Brock's Riverside Grill. One ticket per person.</p>
+        </div>
+        <div class="levels">
+          <div class="level" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm" style="font-size:24px">Alumni and guests<small data-tix-early>Early bird price through January 14, then $75</small></span><span class="price" data-tix-alumni>$60</span></div>
+          <div class="level" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm" style="font-size:24px">Recent graduates<small>Classes of 2021 through 2026</small></span><span class="price">$50</span></div>
+          <div class="level" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm" style="font-size:24px">Undergraduate brothers<small>Active brothers with dues paid in full, plus 1 date</small></span><span class="price">Free</span></div>
+          <div class="level" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm" style="font-size:24px">Gold and Diamond donors<small>1 ticket with a Gold gift of $500 or more, 2 with a Diamond gift of $1,000 or more</small></span><span class="price">Included</span></div>
+        </div>
+        <p class="muted" style="margin-top:16px;font-size:15px">Want your tickets included? <a href="#give">Give to <span data-campaign-name>Phi Delta 30</span></a> at the Gold or Diamond level.</p>
+      </div>
+      <div>
+        <!-- TICKET ORDERS
+             Posts to the Google Form set in SITE.tickets below, which fills the response sheet.
+             Nothing is charged here. After submitting, the buyer pays by Venmo (default). -->
+        <form class="frame pledge" id="ticket-form" novalidate>
+          <fieldset>
+            <legend>How many tickets</legend>
+            <div>
+              <label class="qty"><span><b>Alumni and guests</b><small><span data-tix-alumni>$60</span> each</small></span><input type="number" inputmode="numeric" min="0" max="12" step="1" value="1" data-tix="alumni" aria-label="Alumni and guest tickets"></label>
+              <label class="qty"><span><b>Recent graduates</b><small>$50 each, classes of 2021 through 2026</small></span><input type="number" inputmode="numeric" min="0" max="12" step="1" value="0" data-tix="grad" aria-label="Recent graduate tickets"></label>
+              <label class="qty"><span><b>Undergraduate brother and date</b><small>Free with dues paid in full</small></span><input type="number" inputmode="numeric" min="0" max="2" step="1" value="0" data-tix="undergrad" aria-label="Undergraduate tickets"></label>
+              <label class="qty"><span><b>Included with my gift</b><small>Gold donors 1, Diamond donors 2</small></span><input type="number" inputmode="numeric" min="0" max="2" step="1" value="0" data-tix="donor" aria-label="Donor tickets"></label>
+            </div>
+          </fieldset>
+          <div class="plan" aria-live="polite" style="border-top:0;padding-top:4px"><span class="per num" data-tix-total>$60</span><span class="sub" data-tix-count>total for 1 ticket</span></div>
+          <div class="two">
+            <div class="field"><label class="lb" for="tx-name">Name</label><input id="tx-name" autocomplete="name" required></div>
+            <div class="field"><label class="lb" for="tx-email">Email</label><input id="tx-email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label class="lb" for="tx-year">Class year</label><input id="tx-year" inputmode="numeric" maxlength="4" placeholder="2010" required></div>
+            <div class="field"><label class="lb" for="tx-guests">Guest names <i>(optional)</i></label><input id="tx-guests"></div>
+          </div>
+          <fieldset data-tix-payrow>
+            <legend>Payment</legend>
+            <div class="opts">
+              <label><input type="radio" name="tpay" value="venmo" checked><span>Pay by Venmo (no fee)</span></label>
+              <label data-tix-card hidden><input type="radio" name="tpay" value="card"><span>Pay by card</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label class="lb" for="tx-note">Note <i>(optional)</i></label><input id="tx-note"></div>
+          <input class="hp" id="tx-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="err" data-tx-error role="alert" hidden></p>
+          <div><button class="btn btn-garnet" type="submit">Reserve my tickets</button></div>
+          <p class="muted" style="font-size:14px">Nothing is charged when you submit. Payment is the next step. No Venmo? Write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a>.</p>
+        </form>
+        <div class="frame pledge" id="ticket-done" hidden tabindex="-1">
+          <p class="eyebrow">Order received</p>
+          <h3 data-done-title>Thank you.</h3>
+          <p data-done-text></p>
+          <p data-done-next class="muted" style="font-size:15.5px"></p>
+          <div data-done-btn hidden><a class="btn btn-garnet" data-done-link rel="noopener" href="#alumni">Pay by Venmo</a></div>
+          <p class="muted" style="font-size:14px">Questions, or need to change your order? Write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -857,8 +931,8 @@ const SITE = {
   campaign: {
     name: "Phi Delta 30",
     goal: 30000,
-    raised: 2600,                    // total pledged, from the "Phi Delta 30" tab of the tracker (Pledge column). Update by hand
-    donors: 4,                       // brothers with a pledge in the tracker
+    raised: 4400,                    // total pledged. Update by hand as pledges and gifts come in
+    donors: 13,                      // brothers on the honor roll
     donateUrl: "https://donate.stripe.com/test_8x2fZi4hEeXq4Ytf7h18c00" // Stripe payment link (TEST). Swap for the live link at launch
   },
   duesUrl: "https://buy.stripe.com/test_4gM6oI7tQaHaez3aR118c01",       // Stripe payment link for board dues (TEST)
@@ -867,13 +941,33 @@ const SITE = {
     donateUrl: "https://donate.stripe.com/9B614nfbK2vnbDF2BIbMQ01",
     duesUrl: "https://buy.stripe.com/aFa4gz9Rqee50Z1a4abMQ00"
   },
+  tickets: {
+    // Ticket orders post to the Google Form "261201 Phi Delta 30 Tickets (psiumw.org)", which fills a Google Sheet of the same name
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeSaY1xABPIyFHeX-nV4urxCOBrWzVC5C0xRpEN-SKtz_5N4g/formResponse",
+    fields: { name: "entry.903631207", email: "entry.772211453", year: "entry.1585789125", alumni: "entry.1568126059", grad: "entry.143448458",
+              undergrad: "entry.1763755795", donor: "entry.526303239", guests: "entry.1431695130", total: "entry.1704540312", payment: "entry.897890845", note: "entry.1005073492" },
+    alumni: 75,                      // alumni and guest price
+    earlyBird: 60,                   // alumni and guest price through earlyBirdEnds (inclusive). The site switches to the full price on its own
+    earlyBirdEnds: "2027-01-14",
+    grad: 50,                        // recent graduates, classes of 2021 through 2026
+    cardUrl: ""                      // Stripe payment link for tickets. Empty hides "Pay by card"
+  },
   // Honor roll. Add a line per brother as pledges and gifts come in. Use the level name only (never the amount):
   // Diamond $1,000+, Gold $500+, Garnet $250+, Owl $100+, Benefactor $50+. "cls" is the pledge class and is optional.
   honorRoll: [
     { name: "Daniel Kauffman", cls: "Psi", level: "Diamond" },
+    { name: "Will Appleman", cls: "Alpha Lambda", level: "Owl" },
+    { name: "Nick Barron", cls: "Omicron", level: "Owl" },
+    { name: "Andrew Catherwood", cls: "Chi", level: "Owl" },
+    { name: "Jay Colligan", cls: "Psi", level: "Owl" },
+    { name: "Alex Coppelman", cls: "Pi", level: "Owl" },
+    { name: "Stephen James", cls: "Alpha Gamma", level: "Owl" },
+    { name: "Matt Kastrinsky", cls: "Phi", level: "Owl" },
     { name: "James King", cls: "Founder", level: "Owl" },
+    { name: "Jeffrey McLean", cls: "Beta Alpha", level: "Owl" },
     { name: "James Platner", cls: "Psi", level: "Owl" },
-    { name: "Stephen James", cls: "Alpha Gamma", level: "Owl" }
+    { name: "Claude Thompson", cls: "Alpha Omicron", level: "Owl" },
+    { name: "David Wien-Kandil", level: "Owl" }
   ],
   pledge: {
     // Pledges post to the Google Form "261201 Phi Delta 30 Pledges (psiumw.org)", which fills a Google Sheet of the same name
@@ -961,7 +1055,9 @@ const SITE = {
   });
   document.querySelectorAll("[data-roll-line]").forEach(e => {
     if (!SITE.honorRoll.length) return;
-    e.textContent = "Thank you to " + SITE.honorRoll.map(d => d.name).join(", ").replace(/, ([^,]*)$/, " and $1") + ". ";
+    const n = SITE.honorRoll.length;
+    e.textContent = (n > 5 ? "Thank you to the " + n + " brothers who have pledged so far. "
+      : "Thank you to " + SITE.honorRoll.map(d => d.name).join(", ").replace(/, ([^,]*)$/, " and $1") + ". ");
     const a = document.createElement("a");
     a.href = "#give"; a.textContent = "See the honor roll";
     a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById("honor-roll").scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -1102,6 +1198,109 @@ const SITE = {
         next.textContent = "We will send a reminder when the first installment is due.";
       }
       pf.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+  }
+
+  // Ticket links: switch to the Alumni view and scroll to the order form
+  document.querySelectorAll("[data-goto-tickets]").forEach(a => {
+    a.addEventListener("click", ev => {
+      ev.preventDefault();
+      if (location.hash !== "#alumni") location.hash = "alumni";
+      current = show();
+      const f = document.getElementById("tickets");
+      if (f) requestAnimationFrame(() => f.scrollIntoView({ behavior: "smooth", block: "start" }));
+    });
+  });
+
+  // Banquet tickets
+  const T = SITE.tickets;
+  const early = new Date() <= new Date(T.earlyBirdEnds + "T23:59:59");
+  const alumniPrice = early ? T.earlyBird : T.alumni;
+  document.querySelectorAll("[data-tix-alumni]").forEach(e => e.textContent = "$" + alumniPrice);
+  document.querySelectorAll("[data-tix-early]").forEach(e => { if (!early) e.remove(); });
+  document.querySelectorAll("[data-tix-blurb]").forEach(e => {
+    e.textContent = early ? "$" + T.earlyBird + " early bird for alumni and guests through January 14, then $" + T.alumni : "$" + T.alumni + " for alumni and guests";
+  });
+  const tf = document.getElementById("ticket-form");
+  if (tf) {
+    const q = s => tf.querySelector(s);
+    const n = k => Math.max(0, Math.min(Number(q('[data-tix="' + k + '"]').max), Math.floor(Number(q('[data-tix="' + k + '"]').value) || 0)));
+    const state = () => {
+      const o = { alumni: n("alumni"), grad: n("grad"), undergrad: n("undergrad"), donor: n("donor") };
+      o.count = o.alumni + o.grad + o.undergrad + o.donor;
+      o.total = o.alumni * alumniPrice + o.grad * T.grad;
+      return o;
+    };
+    q("[data-tix-card]").hidden = !T.cardUrl;
+    const render = () => {
+      const o = state();
+      q("[data-tix-total]").textContent = "$" + o.total.toLocaleString("en-US");
+      q("[data-tix-count]").textContent = "total for " + o.count + (o.count === 1 ? " ticket" : " tickets");
+      q("[data-tix-payrow]").hidden = o.total === 0;
+    };
+    tf.addEventListener("input", render);
+    render();
+
+    tf.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const o = state();
+      const err = q("[data-tx-error]");
+      const v = id => q(id).value.trim();
+      const name = v("#tx-name"), email = v("#tx-email"), year = v("#tx-year");
+      let msg = "";
+      if (!o.count) msg = "Choose at least 1 ticket.";
+      else if (!name) msg = "Add your name.";
+      else if (!/^\S+@\S+\.\S+$/.test(email)) msg = "Add a valid email address.";
+      else if (!/^(19|20)\d{2}$/.test(year)) msg = "Add your class year as 4 digits, like 2010.";
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      err.hidden = true;
+
+      const pay = o.total === 0 ? "none" : tf.querySelector('input[name="tpay"]:checked').value;
+      const body = new URLSearchParams();
+      body.set(T.fields.name, name);
+      body.set(T.fields.email, email);
+      body.set(T.fields.year, year);
+      body.set(T.fields.alumni, o.alumni + " at $" + alumniPrice);
+      body.set(T.fields.grad, o.grad + " at $" + T.grad);
+      body.set(T.fields.undergrad, String(o.undergrad));
+      body.set(T.fields.donor, String(o.donor));
+      body.set(T.fields.guests, v("#tx-guests"));
+      body.set(T.fields.total, String(o.total));
+      body.set(T.fields.payment, { venmo: "Venmo", card: "Card", none: "Nothing due" }[pay]);
+      body.set(T.fields.note, v("#tx-note"));
+
+      const btn = tf.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = "Sending...";
+      try {
+        if (!q("#tx-site").value) await fetch(T.formUrl, { method: "POST", mode: "no-cors", body });
+      } catch (e) {
+        err.textContent = "We could not send your order. Please email it to " + SITE.contactEmail + ".";
+        err.hidden = false; btn.disabled = false; btn.textContent = "Reserve my tickets";
+        return;
+      }
+
+      const done = document.getElementById("ticket-done");
+      const d = sel => done.querySelector(sel);
+      const usd0 = "$" + o.total.toLocaleString("en-US");
+      d("[data-done-title]").textContent = "Thank you, " + name.split(/\s+/)[0] + ".";
+      d("[data-done-text]").textContent = "Your order for " + o.count + (o.count === 1 ? " ticket" : " tickets") + " to the anniversary banquet is in.";
+      const link = d("[data-done-link]"), box = d("[data-done-btn]"), next = d("[data-done-next]");
+      box.hidden = false;
+      if (pay === "venmo") {
+        link.href = venmoLink(o.total, "Phi Delta 30 banquet, " + o.count + (o.count === 1 ? " ticket" : " tickets") + ", " + name + ", class of " + year);
+        link.textContent = "Pay " + usd0 + " by Venmo";
+        next.textContent = "One step left: send " + usd0 + " to @" + SITE.venmo + " on Venmo. The button fills in the amount.";
+      } else if (pay === "card") {
+        link.href = T.cardUrl;
+        link.textContent = "Pay " + usd0 + " by card";
+        next.textContent = "One step left: pay through our secure checkout.";
+      } else {
+        box.hidden = true;
+        next.textContent = "Nothing is due. We will see you in Fredericksburg.";
+      }
+      tf.hidden = true;
       done.hidden = false;
       done.focus();
     });
