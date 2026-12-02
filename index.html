@@ -191,6 +191,14 @@ section.band.dark .frame .muted{color:var(--muted)}
 .price{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .level .amt small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:0}
 
+/* Who's coming */
+.coming{list-style:none;margin:0;padding:0;columns:4 190px;column-gap:32px}
+.coming li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:8px;font-size:16.5px}
+.coming li span{font-family:var(--serif)}
+.coming li small{font-size:13px;color:var(--muted);white-space:nowrap}
+.coming-head{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+.coming-head .big{font-family:var(--display);font-size:clamp(44px,6vw,68px);line-height:1}
+
 /* Timeline */
 .timeline{list-style:none;margin:0;padding:0;display:grid}
 .timeline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
@@ -732,7 +740,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <p class="eyebrow">The big one</p>
         <h2>30th Anniversary Weekend</h2>
         <p>Friday and Saturday, April 16-17, 2027, in Fredericksburg, Virginia. A full weekend to celebrate 30 years of Phi Delta with brothers from every class and the undergraduate chapter. The anniversary banquet is Saturday night, April 17, at Brock's Riverside Grill.</p>
-        <p>74 brothers and guests came to the 25th. This time the goal is 100.<span class="ph">To confirm</span></p>
+        <p>74 brothers and guests came to the 25th. This time the goal is 100.<span data-coming-line hidden> <a href="#alumni" data-goto-coming></a></span><span class="ph">To confirm</span></p>
       </div>
       <div class="count"><b data-days>136</b><span>days to go</span></div>
     </div>
@@ -744,6 +752,21 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <a href="#alumni" data-goto-tickets><span class="when">Tickets</span><span class="what">Banquet tickets are on sale<small><span data-tix-blurb>$75 for alumni and guests</span>, $50 for recent graduates. Look for the Phi Delta welcome table in the hotel lobby when you arrive.</small></span><span class="go">Get tickets &rarr;</span></a>
         <a href="#give"><span class="when">Campaign</span><span class="what">Donors to <span data-campaign-name>Phi Delta 30</span> are honored at the celebration</span><span class="go">Give &rarr;</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="coming" style="scroll-margin-top:64px;padding-top:56px;padding-bottom:56px">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:22px">
+        <p class="eyebrow">Who's coming</p>
+        <div class="coming-head"><span class="big num" data-coming-count>0</span><h2 style="font-size:clamp(24px,3vw,32px)" data-coming-title>Be the first on the list</h2></div>
+        <div class="bar" role="progressbar" aria-label="Attendance toward the goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-coming-bar style="max-width:560px"><i></i></div>
+        <p class="muted" data-coming-sub>The goal is 100 brothers and guests. Get a ticket and your name goes on the list.</p>
+      </div>
+      <!-- Names load from the published "Public list" tab of the ticket response sheet (SITE.attending.csvUrl).
+           That tab holds name, class year and ticket counts only. Emails and guest names are never published. -->
+      <ul class="coming" data-coming-list></ul>
+      <p style="margin-top:22px"><a class="btn btn-garnet" href="#alumni" data-goto-tickets>Get tickets</a></p>
     </div>
   </section>
 
@@ -793,6 +816,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
               <label data-tix-card hidden><input type="radio" name="tpay" value="card"><span>Pay by card</span></label>
             </div>
           </fieldset>
+          <div class="opts"><label><input type="checkbox" id="tx-list" checked><span>Show my name and class year on the who's coming list</span></label></div>
           <div class="field"><label class="lb" for="tx-note">Note <i>(optional)</i></label><input id="tx-note"></div>
           <input class="hp" id="tx-site" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="err" data-tx-error role="alert" hidden></p>
@@ -945,12 +969,20 @@ const SITE = {
     // Ticket orders post to the Google Form "261201 Phi Delta 30 Tickets (psiumw.org)", which fills a Google Sheet of the same name
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeSaY1xABPIyFHeX-nV4urxCOBrWzVC5C0xRpEN-SKtz_5N4g/formResponse",
     fields: { name: "entry.903631207", email: "entry.772211453", year: "entry.1585789125", alumni: "entry.1568126059", grad: "entry.143448458",
-              undergrad: "entry.1763755795", donor: "entry.526303239", guests: "entry.1431695130", total: "entry.1704540312", payment: "entry.897890845", note: "entry.1005073492" },
+              undergrad: "entry.1763755795", donor: "entry.526303239", guests: "entry.1431695130", total: "entry.1704540312", payment: "entry.897890845", note: "entry.1005073492",
+              list: "entry.1563055108" },
     alumni: 75,                      // alumni and guest price
     earlyBird: 60,                   // alumni and guest price through earlyBirdEnds (inclusive). The site switches to the full price on its own
     earlyBirdEnds: "2027-01-14",
     grad: 50,                        // recent graduates, classes of 2021 through 2026
     cardUrl: ""                      // Stripe payment link for tickets. Empty hides "Pay by card"
+  },
+  attending: {
+    // The "Public list" tab of the ticket response sheet, published to the web as CSV (File, Share, Publish to web).
+    // Columns: name, class year, alumni tickets, recent grad tickets, undergrad tickets, donor tickets. No emails.
+    // Every ticket order shows here within about 5 minutes. To remove a name, delete its row in the response sheet.
+    csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTehKPbsnvhxS_YD_peAj0B-mqkqEE-Ygj930l-Q_VbwO4nHUzeGfdx-Wp2kNuWdotuXocQNAkISkm-/pub?gid=1249715082&single=true&output=csv",
+    goal: 100
   },
   // Honor roll. Add a line per brother as pledges and gifts come in. Use the level name only (never the amount):
   // Diamond $1,000+, Gold $500+, Garnet $250+, Owl $100+, Benefactor $50+. "cls" is the pledge class and is optional.
@@ -1214,6 +1246,70 @@ const SITE = {
     });
   });
 
+  // Who's coming: built from ticket orders
+  const A = SITE.attending;
+  const comingLocal = [];           // orders placed in this visit, shown right away
+  let comingRows = [];
+  const parseCsv = text => {
+    const rows = []; let row = [], cell = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQ) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false; } else cell += ch; }
+      else if (ch === '"') inQ = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  };
+  const lead = v => parseInt(String(v || "").trim(), 10) || 0;
+  const renderComing = () => {
+    const byKey = new Map(); let total = 0, unnamed = 0;
+    comingRows.concat(comingLocal).forEach(r => {
+      const name = (r.name || "").trim();
+      if (/^test\b/i.test(name) || r.count < 1) return;
+      total += r.count;
+      if (!name) { unnamed += r.count; return; }
+      const key = name.toLowerCase() + "|" + r.year;
+      const cur = byKey.get(key) || { name, year: r.year, count: 0 };
+      cur.count += r.count; byKey.set(key, cur);
+    });
+    const people = [...byKey.values()].sort((a, b) => (a.year || "9999").localeCompare(b.year || "9999") || a.name.localeCompare(b.name));
+    const pct = Math.min(100, Math.round(total / A.goal * 100));
+    document.querySelectorAll("[data-coming-count]").forEach(e => e.textContent = total);
+    document.querySelectorAll("[data-coming-title]").forEach(e => e.textContent = total ? (total === 1 ? "is in so far" : "brothers and guests are in so far") : "Be the first on the list");
+    document.querySelectorAll("[data-coming-sub]").forEach(e => e.textContent = total
+      ? "The goal is " + A.goal + ". Guests count toward the total." + (unnamed ? " " + unnamed + " more chose not to be listed." : "")
+      : "The goal is " + A.goal + " brothers and guests. Get a ticket and your name goes on the list.");
+    document.querySelectorAll("[data-coming-bar]").forEach(e => { e.setAttribute("aria-valuenow", pct); e.firstElementChild.style.width = pct + "%"; });
+    document.querySelectorAll("[data-coming-list]").forEach(ul => {
+      ul.textContent = "";
+      people.forEach(d => {
+        const li = document.createElement("li");
+        const nm = document.createElement("span"); nm.textContent = d.name; li.appendChild(nm);
+        const sm = document.createElement("small");
+        sm.textContent = (/^\d{4}$/.test(d.year) ? "'" + d.year.slice(2) : "") + (d.count > 1 ? "  +" + (d.count - 1) : "");
+        li.appendChild(sm);
+        ul.appendChild(li);
+      });
+    });
+    document.querySelectorAll("[data-coming-line]").forEach(e => {
+      e.hidden = !total;
+      const a = e.querySelector("a"); if (a) a.textContent = total + (total === 1 ? " is" : " are") + " in so far.";
+    });
+  };
+  document.querySelectorAll("[data-goto-coming]").forEach(a => {
+    a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById("coming").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  });
+  renderComing();
+  if (A.csvUrl) {
+    fetch(A.csvUrl).then(r => r.ok ? r.text() : "").then(text => {
+      comingRows = parseCsv(text).slice(1).map(r => ({ name: r[0], year: String(r[1] || "").trim(), count: lead(r[2]) + lead(r[3]) + lead(r[4]) + lead(r[5]) }));
+      renderComing();
+    }).catch(() => {});
+  }
+
   // Banquet tickets
   const T = SITE.tickets;
   const early = new Date() <= new Date(T.earlyBirdEnds + "T23:59:59");
@@ -1270,6 +1366,7 @@ const SITE = {
       body.set(T.fields.total, String(o.total));
       body.set(T.fields.payment, { venmo: "Venmo", card: "Card", none: "Nothing due" }[pay]);
       body.set(T.fields.note, v("#tx-note"));
+      body.set(T.fields.list, q("#tx-list").checked ? "Yes" : "No");
 
       const btn = tf.querySelector('button[type="submit"]');
       btn.disabled = true; btn.textContent = "Sending...";
@@ -1300,6 +1397,8 @@ const SITE = {
         box.hidden = true;
         next.textContent = "Nothing is due. We will see you in Fredericksburg.";
       }
+      comingLocal.push({ name: q("#tx-list").checked ? name : "", year, count: o.count });
+      renderComing();
       tf.hidden = true;
       done.hidden = false;
       done.focus();
