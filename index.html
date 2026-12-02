@@ -142,11 +142,10 @@ section.band.dark a{color:var(--gold-soft)}
 .level .amt{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums;min-width:5.5ch;text-align:right}
 .level .btn{padding:10px 18px;min-width:132px}
 .level .nm small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:5px;letter-spacing:0}
-.roll li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}
+.roll li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;break-inside:avoid;margin-bottom:5px}
 .roll li span{white-space:nowrap}
 .roll li small{font-size:13px;color:var(--muted);white-space:nowrap}
 .roll li{color:var(--ink);font-size:16px}
-.roll li.open{color:var(--muted);font-style:italic;font-size:15px}
 
 /* Pledge form */
 section.band.dark .frame{color:var(--ink)}
@@ -261,9 +260,9 @@ details[open] summary::after{content:"\2212"}
 details p{margin-top:10px;max-width:65ch;color:var(--muted);font-size:16px}
 
 /* Donor roll */
-.roll{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.roll{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px;align-items:start}
 .roll h3{font-size:20px;border-bottom:1px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
-.roll ul{list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted);display:grid;gap:4px}
+.roll ul{list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted);columns:210px;column-gap:28px}
 
 /* Footer */
 footer{background:var(--enamel);color:#CFC5C1;padding:56px 0 40px;font-size:14.5px;border-top:1px solid rgba(198,161,74,.35)}
@@ -482,13 +481,13 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <h2>Brothers who have stepped up</h2>
         <p class="muted">Every pledge and gift to <span data-campaign-name>Phi Delta 30</span> is listed here by level, and recognized at the celebration in April.</p>
       </div>
-      <!-- Names come from SITE.honorRoll below. Levels with no names yet show "Your name here". -->
+      <!-- Names come from SITE.honorRoll below. Levels with no names yet are hidden. -->
       <div class="roll" data-roll>
-        <div data-level="Diamond"><h3>Diamond</h3><ul><li>Your name here</li></ul></div>
-        <div data-level="Gold"><h3>Gold</h3><ul><li>Your name here</li></ul></div>
-        <div data-level="Garnet"><h3>Garnet</h3><ul><li>Your name here</li></ul></div>
-        <div data-level="Owl"><h3>Owl</h3><ul><li>Your name here</li></ul></div>
-        <div data-level="Benefactor"><h3>Benefactor</h3><ul><li>Your name here</li></ul></div>
+        <div data-level="Diamond"><h3>Diamond</h3><ul></ul></div>
+        <div data-level="Gold"><h3>Gold</h3><ul></ul></div>
+        <div data-level="Garnet"><h3>Garnet</h3><ul></ul></div>
+        <div data-level="Owl"><h3>Owl</h3><ul></ul></div>
+        <div data-level="Benefactor"><h3>Benefactor</h3><ul></ul></div>
       </div>
     </div>
   </section>
@@ -1116,10 +1115,7 @@ const SITE = {
       if (d.cls) { const sm = document.createElement("small"); sm.textContent = d.cls; li.appendChild(sm); }
       ul.appendChild(li);
     });
-    const open = document.createElement("li");
-    open.className = "open";
-    open.textContent = "Your name here";
-    ul.appendChild(open);
+    col.hidden = !names.length;       // levels with no names yet stay off the page
   });
   document.querySelectorAll("[data-roll-line]").forEach(e => {
     if (!SITE.honorRoll.length) return;
