@@ -426,7 +426,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <span><b class="num" data-pct>9%</b> of goal</span>
           <span>Closes <b>April 17, 2027</b></span>
         </div>
-        <p style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-garnet" href="#give" data-donate>Give now</a><a class="btn btn-line" href="#give" data-goto-pledge>Pledge over time</a></p>
+        <p style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-garnet" href="#give" data-goto-gift>Give now</a><a class="btn btn-line" href="#give" data-goto-pledge>Pledge over time</a></p>
       </div>
       <div class="prose">
         <p class="eyebrow">Why now</p>
@@ -460,13 +460,13 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <h2>Pick your level<span class="ph">Levels from Phi Delta 25</span></h2>
         </div>
         <div class="levels">
-          <div class="level"><span class="nm">Diamond</span><span class="amt">$1,000</span><a class="btn btn-line" href="#give" data-donate data-amount="1000">Give $1,000</a></div>
-          <div class="level"><span class="nm">Gold</span><span class="amt">$500</span><a class="btn btn-line" href="#give" data-donate data-amount="500">Give $500</a></div>
-          <div class="level"><span class="nm">Garnet</span><span class="amt">$250</span><a class="btn btn-line" href="#give" data-donate data-amount="250">Give $250</a></div>
-          <div class="level"><span class="nm">Owl</span><span class="amt">$100</span><a class="btn btn-line" href="#give" data-donate data-amount="100">Give $100</a></div>
-          <div class="level"><span class="nm">Benefactor</span><span class="amt">$50</span><a class="btn btn-line" href="#give" data-donate data-amount="50">Give $50</a></div>
+          <div class="level"><span class="nm">Diamond</span><span class="amt">$1,000</span><a class="btn btn-line" href="#give" data-venmo data-amount="1000" data-note="gift">Give $1,000</a></div>
+          <div class="level"><span class="nm">Gold</span><span class="amt">$500</span><a class="btn btn-line" href="#give" data-venmo data-amount="500" data-note="gift">Give $500</a></div>
+          <div class="level"><span class="nm">Garnet</span><span class="amt">$250</span><a class="btn btn-line" href="#give" data-venmo data-amount="250" data-note="gift">Give $250</a></div>
+          <div class="level"><span class="nm">Owl</span><span class="amt">$100</span><a class="btn btn-line" href="#give" data-venmo data-amount="100" data-note="gift">Give $100</a></div>
+          <div class="level"><span class="nm">Benefactor</span><span class="amt">$50</span><a class="btn btn-line" href="#give" data-venmo data-amount="50" data-note="gift">Give $50</a></div>
         </div>
-        <p class="muted" style="margin-top:16px;font-size:15px">Any amount is welcome. Use the form to enter your own, or <a href="#give" data-goto-pledge>pledge a larger gift over up to 5 years</a>.</p>
+        <p class="muted" style="margin-top:16px;font-size:15px">Level buttons open Venmo with the amount filled in. Any amount is welcome, or <a href="#give" data-goto-pledge>pledge a larger gift over up to 5 years</a>.</p>
       </div>
       <div id="donate-form" style="display:grid;gap:20px;scroll-margin-top:90px">
         <div class="head" style="margin:0">
@@ -474,18 +474,18 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <h2>Make your gift</h2>
         </div>
         <!-- ONLINE GIVING
-             Every Give button opens the Stripe payment link set in SITE.campaign.donateUrl below.
-             Level buttons add ?prefilled_amount=<cents> so the amount is filled in for the donor.
+             Venmo is the default: level buttons and "Give by Venmo" open a Venmo payment link to SITE.venmo.
+             "Give by card" opens the Stripe payment link set in SITE.campaign.donateUrl below.
              No Stripe keys belong in this file: payment links need none. -->
         <div class="frame" style="display:grid;gap:14px">
-          <p class="lede" style="font-size:18px">Give by card or digital wallet through a secure checkout hosted by Stripe. Choose a level, or enter any amount.</p>
-          <p><a class="btn btn-garnet" href="#give" data-donate>Give online</a><span class="ph" data-testtag>Stripe test mode</span></p>
-          <p class="muted" style="font-size:14.5px">You will be asked for your class year and whether to list your name on the honor roll. A receipt arrives by email.</p>
+          <p class="lede" style="font-size:18px">Venmo is the best way to give. It has no processing fee, so your whole gift goes to the campaign.</p>
+          <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-garnet" href="#give" data-venmo data-note="gift">Give by Venmo</a><a class="btn btn-line" href="#give" data-donate>Give by card</a><span class="ph" data-testtag>Stripe test mode</span></p>
+          <p class="muted" style="font-size:14.5px">Venmo goes to <a href="#give" data-venmo data-note="gift">@PsiUPhiDeltaAA</a>. Add your name and class year in the note, and say so there if you would rather not be listed on the honor roll.</p>
         </div>
         <div class="card">
-          <h3>Other ways to give<span class="ph">To confirm</span></h3>
-          <p>Venmo is fee-free for us: send to <a href="https://account.venmo.com/u/PsiUPhiDeltaAA" rel="noopener">@PsiUPhiDeltaAA</a> with your name and class year in the note.</p>
-          <p>Giving $500 or more? Write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a> first and we will arrange a method that avoids card processing fees.</p>
+          <h3>Giving by card</h3>
+          <p>Card and digital wallet gifts go through a secure checkout hosted by Stripe, and a receipt arrives by email. A processing fee comes out of each card gift.</p>
+          <p>Giving $500 or more and Venmo will not work for you? Write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a> first and we will arrange a method that avoids card processing fees.</p>
         </div>
       </div>
     </div>
@@ -501,7 +501,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         </div>
         <ul class="does">
           <li><b>Choose your total</b>Pick an amount and spread it over 1 to 5 years.</li>
-          <li><b>Pay the first year now, or later</b>By card, by Venmo, or ask for a reminder.</li>
+          <li><b>Pay the first year now, or later</b>By Venmo, by card, or ask for a reminder.</li>
           <li><b>We follow up each year</b>The Alumni Association reaches out when the next installment is due.</li>
         </ul>
         <p class="muted" style="font-size:15px">If your plans change, write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a> and we will update your pledge.</p>
@@ -544,8 +544,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <fieldset>
             <legend>First year</legend>
             <div class="opts">
-              <label><input type="radio" name="pay" value="card" checked><span>Pay the first year now by card</span></label>
-              <label><input type="radio" name="pay" value="venmo"><span>Pay the first year now by Venmo</span></label>
+              <label><input type="radio" name="pay" value="venmo" checked><span>Pay the first year now by Venmo (no fee)</span></label>
+              <label><input type="radio" name="pay" value="card"><span>Pay the first year now by card</span></label>
               <label data-auto hidden><input type="radio" name="pay" value="auto"><span>Charge my card <b data-auto-amt></b> automatically each year</span></label>
               <label><input type="radio" name="pay" value="later"><span>Send me a reminder instead</span></label>
             </div>
@@ -788,8 +788,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
         <div class="slot"><div><b>Board roster goes here</b><br>Officers and board members with class years, once the new board is seated in January and approves listing them.</div></div>
         <div class="card">
           <h3>Board dues<span class="ph">To confirm</span></h3>
-          <p>Dues for alumni board members are $200 per year. Venmo is preferred: <a href="https://account.venmo.com/u/PsiUPhiDeltaAA" rel="noopener">@PsiUPhiDeltaAA</a>.</p>
-          <p><a class="btn btn-line" data-dues href="#alumni" rel="noopener">Pay $200 by card</a><span class="ph" data-testtag>Stripe test mode</span></p>
+          <p>Dues for alumni board members are $200 per year. Venmo is preferred because it has no processing fee.</p>
+          <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-garnet" href="#alumni" data-venmo data-amount="200" data-note="dues">Pay $200 by Venmo</a><a class="btn btn-line" data-dues href="#alumni" rel="noopener">Pay $200 by card</a><span class="ph" data-testtag>Stripe test mode</span></p>
         </div>
       </div>
       <div class="prose">
@@ -845,6 +845,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
 const SITE = {
   draft: false,                       // false hides every "To confirm" tag and placeholder box
   contactEmail: "owlsociety.dues@gmail.com",
+  venmo: "PsiUPhiDeltaAA",             // Venmo username, no @. Venmo is the default way to pay across the site
   campaign: {
     name: "Phi Delta 30",
     goal: 30000,
@@ -864,7 +865,6 @@ const SITE = {
     fields: { name: "entry.261737333", email: "entry.517644039", year: "entry.1897218388", pledgeClass: "entry.1537275820",
               total: "entry.196778597", years: "entry.1685692028", plan: "entry.1114651538", roll: "entry.579623298", note: "entry.916452821" },
     min: 50,                         // smallest total pledge accepted
-    venmoUrl: "https://account.venmo.com/u/PsiUPhiDeltaAA",
     autopay: {}                      // yearly dollars -> Stripe recurring payment link, e.g. { 100: "https://buy.stripe.com/..." }. Empty hides the option
   },
   sample: { raised: 11400, donors: 31 }, // shown ONLY while draft is true, so the layout can be judged
@@ -882,6 +882,10 @@ const SITE = {
   }
 
   const money = n => "$" + Math.round(n).toLocaleString("en-US");
+  // Venmo payment link: opens the app (or venmo.com) with the recipient, amount and note filled in
+  const venmoLink = (amount, note) => "https://venmo.com/" + SITE.venmo + "?txn=pay" +
+    (amount > 0 ? "&amount=" + (Math.round(amount * 100) / 100) : "") + (note ? "&note=" + encodeURIComponent(note) : "");
+  const VENMO_NOTES = { gift: "Phi Delta 30 gift (add your name and class year)", dues: "Alumni board dues " + new Date().getFullYear() };
   const c = SITE.campaign;
   const raised = SITE.draft ? SITE.sample.raised : c.raised;
   const donors = SITE.draft ? SITE.sample.donors : c.donors;
@@ -923,7 +927,23 @@ const SITE = {
     if (next !== current) { window.scrollTo(0, 0); current = next; }
   });
 
-  // Give buttons: open the campaign if a link is set, otherwise jump to the form on the Give view
+  // Venmo buttons: the default way to pay
+  document.querySelectorAll("[data-venmo]").forEach(a => {
+    a.href = venmoLink(parseFloat(a.dataset.amount || "0"), VENMO_NOTES[a.dataset.note] || a.dataset.note || "");
+    a.rel = "noopener";
+  });
+  // "Give now": jump to the gift options on the Give view
+  document.querySelectorAll("[data-goto-gift]").forEach(a => {
+    a.addEventListener("click", ev => {
+      ev.preventDefault();
+      if (location.hash !== "#give") location.hash = "give";
+      current = show();
+      const f = document.getElementById("donate-form");
+      if (f) requestAnimationFrame(() => f.scrollIntoView({ behavior: "smooth", block: "start" }));
+    });
+  });
+
+  // Card buttons: open the campaign if a link is set, otherwise jump to the form on the Give view
   document.querySelectorAll("[data-donate]").forEach(a => {
     if (c.donateUrl) {
       const amt = parseInt(a.dataset.amount || "", 10);
@@ -973,7 +993,7 @@ const SITE = {
       const autoRow = q("[data-auto]");
       autoRow.hidden = !autoUrl;
       q("[data-auto-amt]").textContent = usd(s.per);
-      if (!autoUrl && picked("pay") === "auto") pf.querySelector('input[name="pay"][value="card"]').checked = true;
+      if (!autoUrl && picked("pay") === "auto") pf.querySelector('input[name="pay"][value="venmo"]').checked = true;
     };
     pf.addEventListener("input", render);
     pf.addEventListener("change", render);
@@ -1028,9 +1048,9 @@ const SITE = {
         link.textContent = "Pay " + usd(s.per) + " by card";
         next.textContent = "One step left: pay the first year through our secure checkout.";
       } else if (pay === "venmo") {
-        link.href = P.venmoUrl;
-        link.textContent = "Open Venmo";
-        next.textContent = "One step left: send " + usd(s.per) + " to @PsiUPhiDeltaAA with your name and class year in the note.";
+        link.href = venmoLink(s.per, "Phi Delta 30 pledge, year 1 of " + s.years + ", class of " + year);
+        link.textContent = "Pay " + usd(s.per) + " by Venmo";
+        next.textContent = "One step left: send " + usd(s.per) + " to @" + SITE.venmo + " on Venmo. The button fills in the amount.";
       } else if (pay === "auto") {
         link.href = P.autopay[String(s.per)];
         link.textContent = "Set up " + usd(s.per) + " a year";
