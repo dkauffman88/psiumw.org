@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Send plain http visits to the secure address. GitHub's own "Enforce HTTPS" switch does this too once its certificate covers www. -->
+<script>if(location.protocol==="http:"&&/(^|\.)psiumw\.org$/.test(location.hostname)){location.replace("https://psiumw.org"+location.pathname+location.search+location.hash)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phi Delta of Psi Upsilon</title>
 <meta name="description" content="The Phi Delta Chapter of Psi Upsilon at the University of Mary Washington. Chartered 1996. Alumni news, the 30th Anniversary Weekend and the Phi Delta 30 campaign.">
