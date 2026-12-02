@@ -19,6 +19,7 @@
   --garnet-deep:#561019;
   --gold:#C6A14A;
   --gold-soft:#E6D7AC;
+  --gold-shine:linear-gradient(180deg,#A67C2E 0%,#E8CF8A 45%,#D9B86A 55%,#9C742A 100%);
   --paper:#F7F5F2;
   --card:#FFFFFF;
   --ink:#1D1517;
@@ -67,6 +68,15 @@ p{margin:0}
 .btn-ghost:hover{border-color:var(--gold);color:#fff}
 .btn-line{border-color:var(--garnet);color:var(--garnet);background:transparent}
 .btn-line:hover{background:var(--garnet);color:#fff}
+
+/* Gold shine: a soft metallic sweep for the large gold pieces on dark. Small gold text stays flat so it reads cleanly. */
+.mark .gk,.hero h1 em,.plate .letters,.count b{background:var(--gold-shine);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 em{padding-right:.06em}
+.btn-gold{background:linear-gradient(180deg,#E6CC85 0%,#C9A54C 50%,#B58E38 100%);border-color:#9C742A;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-gold:hover{background:linear-gradient(180deg,#EDD797 0%,#D6B462 50%,#C19A44 100%)}
+.plate{border-image:var(--gold-shine) 1}
+.plate hr{border:0;height:1px;background:linear-gradient(90deg,#9C742A,#E8CF8A 50%,#9C742A)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,rgba(156,116,42,.2),#D9B86A 22%,#E8CF8A 50%,#D9B86A 78%,rgba(156,116,42,.2))}
 
 /* Top bar */
 .top{background:var(--enamel);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(198,161,74,.35)}
