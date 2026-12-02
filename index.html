@@ -141,6 +141,12 @@ section.band.dark a{color:var(--gold-soft)}
 .level .nm{font-family:var(--display);font-size:28px;line-height:1.1}
 .level .amt{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums;min-width:5.5ch;text-align:right}
 .level .btn{padding:10px 18px;min-width:132px}
+.level .nm small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:5px;letter-spacing:0}
+.roll li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}
+.roll li span{white-space:nowrap}
+.roll li small{font-size:13px;color:var(--muted);white-space:nowrap}
+.roll li{color:var(--ink);font-size:16px}
+.roll li.open{color:var(--muted);font-style:italic;font-size:15px}
 
 /* Pledge form */
 section.band.dark .frame{color:var(--ink)}
@@ -426,7 +432,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <span><b class="num" data-pct>9%</b> of goal</span>
           <span>Closes <b>April 17, 2027</b></span>
         </div>
-        <p style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-garnet" href="#give" data-goto-gift>Give now</a><a class="btn btn-line" href="#give" data-goto-pledge>Pledge over time</a></p>
+        <p class="muted" style="font-size:14.5px" data-roll-line hidden></p>
+        <p style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-garnet" href="#give" data-goto-gift>Give now</a><a class="btn btn-line" href="#give" data-goto-pledge>Make a pledge</a></p>
       </div>
       <div class="prose">
         <p class="eyebrow">Why now</p>
@@ -437,7 +444,25 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     </div>
   </section>
 
-  <section class="band tint">
+  <section class="band tint" id="honor-roll" style="scroll-margin-top:64px;padding-top:56px;padding-bottom:56px">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:26px">
+        <p class="eyebrow">Honor roll</p>
+        <h2>Brothers who have stepped up</h2>
+        <p class="muted">Every pledge and gift to <span data-campaign-name>Phi Delta 30</span> is listed here by level, and recognized at the celebration in April.</p>
+      </div>
+      <!-- Names come from SITE.honorRoll below. Levels with no names yet show "Your name here". -->
+      <div class="roll" data-roll>
+        <div data-level="Diamond"><h3>Diamond</h3><ul><li>Your name here</li></ul></div>
+        <div data-level="Gold"><h3>Gold</h3><ul><li>Your name here</li></ul></div>
+        <div data-level="Garnet"><h3>Garnet</h3><ul><li>Your name here</li></ul></div>
+        <div data-level="Owl"><h3>Owl</h3><ul><li>Your name here</li></ul></div>
+        <div data-level="Benefactor"><h3>Benefactor</h3><ul><li>Your name here</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Where the money goes</p>
@@ -452,7 +477,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     </div>
   </section>
 
-  <section class="band">
+  <section class="band tint">
     <div class="wrap split">
       <div>
         <div class="head">
@@ -460,8 +485,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <h2>Pick your level<span class="ph">Levels from Phi Delta 25</span></h2>
         </div>
         <div class="levels">
-          <div class="level"><span class="nm">Diamond</span><span class="amt">$1,000</span><a class="btn btn-line" href="#give" data-venmo data-amount="1000" data-note="gift">Give $1,000</a></div>
-          <div class="level"><span class="nm">Gold</span><span class="amt">$500</span><a class="btn btn-line" href="#give" data-venmo data-amount="500" data-note="gift">Give $500</a></div>
+          <div class="level"><span class="nm">Diamond<small>Includes 2 banquet tickets</small></span><span class="amt">$1,000</span><a class="btn btn-line" href="#give" data-venmo data-amount="1000" data-note="gift">Give $1,000</a></div>
+          <div class="level"><span class="nm">Gold<small>Includes 1 banquet ticket</small></span><span class="amt">$500</span><a class="btn btn-line" href="#give" data-venmo data-amount="500" data-note="gift">Give $500</a></div>
           <div class="level"><span class="nm">Garnet</span><span class="amt">$250</span><a class="btn btn-line" href="#give" data-venmo data-amount="250" data-note="gift">Give $250</a></div>
           <div class="level"><span class="nm">Owl</span><span class="amt">$100</span><a class="btn btn-line" href="#give" data-venmo data-amount="100" data-note="gift">Give $100</a></div>
           <div class="level"><span class="nm">Benefactor</span><span class="amt">$50</span><a class="btn btn-line" href="#give" data-venmo data-amount="50" data-note="gift">Give $50</a></div>
@@ -496,7 +521,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       <div style="display:grid;gap:22px">
         <div class="head" style="margin:0">
           <p class="eyebrow">Multi-year pledge</p>
-          <h2>Pledge now, give over time.</h2>
+          <h2>Pledge now, pay later.</h2>
           <p class="lede" style="color:#EDE6E2">A pledge lets you make a larger commitment to <span data-campaign-name>Phi Delta 30</span> and spread it over up to 5 years. Your full pledge counts toward the goal today.</p>
         </div>
         <ul class="does">
@@ -565,23 +590,6 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
           <div data-done-btn hidden><a class="btn btn-garnet" data-done-link rel="noopener" href="#give">Pay the first year</a></div>
           <p class="muted" style="font-size:14px">Questions, or need to change your pledge? Write to <a data-email href="mailto:owlsociety.dues@gmail.com">owlsociety.dues@gmail.com</a>.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band tint">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Honor roll</p>
-        <h2>Brothers who have given</h2>
-        <p class="muted">Names are added as gifts come in, listed by level with class year.</p>
-      </div>
-      <div class="roll">
-        <div><h3>Diamond</h3><ul><li>Your name here</li></ul></div>
-        <div><h3>Gold</h3><ul><li>Your name here</li></ul></div>
-        <div><h3>Garnet</h3><ul><li>Your name here</li></ul></div>
-        <div><h3>Owl</h3><ul><li>Your name here</li></ul></div>
-        <div><h3>Benefactor</h3><ul><li>Your name here</li></ul></div>
       </div>
     </div>
   </section>
@@ -859,6 +867,14 @@ const SITE = {
     donateUrl: "https://donate.stripe.com/9B614nfbK2vnbDF2BIbMQ01",
     duesUrl: "https://buy.stripe.com/aFa4gz9Rqee50Z1a4abMQ00"
   },
+  // Honor roll. Add a line per brother as pledges and gifts come in. Use the level name only (never the amount):
+  // Diamond $1,000+, Gold $500+, Garnet $250+, Owl $100+, Benefactor $50+. "cls" is the pledge class and is optional.
+  honorRoll: [
+    { name: "Daniel Kauffman", cls: "Psi", level: "Diamond" },
+    { name: "James King", cls: "Founder", level: "Owl" },
+    { name: "James Platner", cls: "Psi", level: "Owl" },
+    { name: "Stephen James", cls: "Alpha Gamma", level: "Owl" }
+  ],
   pledge: {
     // Pledges post to the Google Form "261201 Phi Delta 30 Pledges (psiumw.org)", which fills a Google Sheet of the same name
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSegudcmxVywMpwSiYT3PAquR0wfrI3KEGdA28SYvSMFFDdsmg/formResponse",
@@ -925,6 +941,32 @@ const SITE = {
   window.addEventListener("hashchange", () => {
     const next = show();
     if (next !== current) { window.scrollTo(0, 0); current = next; }
+  });
+
+  // Honor roll, filled from SITE.honorRoll
+  document.querySelectorAll("[data-roll] [data-level]").forEach(col => {
+    const names = SITE.honorRoll.filter(d => d.level === col.dataset.level);
+    const ul = col.querySelector("ul");
+    ul.textContent = "";
+    names.forEach(d => {
+      const li = document.createElement("li");
+      const nm = document.createElement("span"); nm.textContent = d.name; li.appendChild(nm);
+      if (d.cls) { const sm = document.createElement("small"); sm.textContent = d.cls; li.appendChild(sm); }
+      ul.appendChild(li);
+    });
+    const open = document.createElement("li");
+    open.className = "open";
+    open.textContent = "Your name here";
+    ul.appendChild(open);
+  });
+  document.querySelectorAll("[data-roll-line]").forEach(e => {
+    if (!SITE.honorRoll.length) return;
+    e.textContent = "Thank you to " + SITE.honorRoll.map(d => d.name).join(", ").replace(/, ([^,]*)$/, " and $1") + ". ";
+    const a = document.createElement("a");
+    a.href = "#give"; a.textContent = "See the honor roll";
+    a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById("honor-roll").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    e.appendChild(a);
+    e.hidden = false;
   });
 
   // Venmo buttons: the default way to pay
