@@ -292,13 +292,13 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
       </div>
       <div class="frame meter" data-meter>
         <div class="figs">
-          <span class="raised num" data-raised>$0</span>
-          <span class="of">raised of <b class="num" data-goal>$30,000</b> goal<span class="ph" data-sample>Sample figures</span></span>
+          <span class="raised num" data-raised>$2,600</span>
+          <span class="of">pledged of <b class="num" data-goal>$30,000</b> goal<span class="ph" data-sample>Sample figures</span></span>
         </div>
-        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><i></i></div>
+        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9" data-bar><i></i></div>
         <div class="facts">
-          <span><b class="num" data-donors>0</b> donors</span>
-          <span><b class="num" data-pct>0%</b> funded</span>
+          <span><b class="num" data-donors>4</b> donors</span>
+          <span><b class="num" data-pct>9%</b> of goal</span>
           <span>Closes at the celebration, <b>April 17, 2027</b></span>
         </div>
       </div>
@@ -382,13 +382,13 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(230,215,
     <div class="wrap split">
       <div class="frame meter" data-meter>
         <div class="figs">
-          <span class="raised num" data-raised>$0</span>
-          <span class="of">raised of <b class="num" data-goal>$30,000</b> goal<span class="ph" data-sample>Sample figures</span></span>
+          <span class="raised num" data-raised>$2,600</span>
+          <span class="of">pledged of <b class="num" data-goal>$30,000</b> goal<span class="ph" data-sample>Sample figures</span></span>
         </div>
-        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><i></i></div>
+        <div class="bar" role="progressbar" aria-label="Campaign progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="9" data-bar><i></i></div>
         <div class="facts">
-          <span><b class="num" data-donors>0</b> donors</span>
-          <span><b class="num" data-pct>0%</b> funded</span>
+          <span><b class="num" data-donors>4</b> donors</span>
+          <span><b class="num" data-pct>9%</b> of goal</span>
           <span>Closes <b>April 17, 2027</b></span>
         </div>
         <p style="margin-top:6px"><a class="btn btn-garnet" href="#give" data-donate>Give now</a></p>
@@ -731,8 +731,8 @@ const SITE = {
   campaign: {
     name: "Phi Delta 30",
     goal: 30000,
-    raised: 0,                       // update by hand, or replace the meter with the live goal bar
-    donors: 0,
+    raised: 2600,                    // total pledged, from the "Phi Delta 30" tab of the tracker (Pledge column). Update by hand
+    donors: 4,                       // brothers with a pledge in the tracker
     donateUrl: "https://donate.stripe.com/test_8x2fZi4hEeXq4Ytf7h18c00" // Stripe payment link (TEST). Swap for the live link at launch
   },
   duesUrl: "https://buy.stripe.com/test_4gM6oI7tQaHaez3aR118c01",       // Stripe payment link for board dues (TEST)
